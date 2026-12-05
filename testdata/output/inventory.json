@@ -1,0 +1,1407 @@
+{
+  "schema": "hasr.inventory/v1",
+  "tool": "hasr",
+  "tool_version": "dev",
+  "rules_version": "2026-12-05",
+  "started": "2026-12-05T20:47:22.357322Z",
+  "finished": "2026-12-05T20:47:45.212405Z",
+  "seeds": [
+    "alshehri.dev"
+  ],
+  "limits": {
+    "depth": 1,
+    "max_hosts": 10,
+    "max_apexes": 50,
+    "ports": [
+      443
+    ],
+    "budget": "1m30s",
+    "offline": false,
+    "sweep": false
+  },
+  "sources": [
+    {
+      "name": "anubis",
+      "kind": "passive",
+      "queries": 1,
+      "answered": 1,
+      "failed": 0,
+      "results": 0
+    },
+    {
+      "name": "certspotter",
+      "kind": "ct",
+      "queries": 1,
+      "answered": 1,
+      "failed": 0,
+      "results": 38
+    },
+    {
+      "name": "commoncrawl",
+      "kind": "passive",
+      "queries": 1,
+      "answered": 0,
+      "failed": 1,
+      "results": 0,
+      "errors": [
+        "unexpected status code 502 received from https://index.commoncrawl.org/CC-MAIN-2024-51-index?url=*.alshehri.dev"
+      ]
+    },
+    {
+      "name": "crtsh",
+      "kind": "ct",
+      "queries": 1,
+      "answered": 1,
+      "failed": 0,
+      "results": 11
+    },
+    {
+      "name": "dns",
+      "kind": "dns",
+      "queries": 12,
+      "answered": 11,
+      "failed": 1,
+      "results": 11,
+      "errors": [
+        "could not resolve, max retries exceeded\nread udp 10.0.0.132:49985-\u003e9.9.9.9:53: i/o timeout"
+      ]
+    },
+    {
+      "name": "hackertarget",
+      "kind": "passive",
+      "queries": 1,
+      "answered": 1,
+      "failed": 0,
+      "results": 5
+    },
+    {
+      "name": "http",
+      "kind": "http",
+      "queries": 2,
+      "answered": 2,
+      "failed": 0,
+      "results": 2
+    },
+    {
+      "name": "hudsonrock",
+      "kind": "passive",
+      "queries": 1,
+      "answered": 1,
+      "failed": 0,
+      "results": 0
+    },
+    {
+      "name": "otx",
+      "kind": "historical",
+      "queries": 0,
+      "answered": 0,
+      "failed": 0,
+      "results": 0,
+      "skipped": "no key (set HASR_OTX_KEY)"
+    },
+    {
+      "name": "scanmalware",
+      "kind": "passive",
+      "queries": 1,
+      "answered": 1,
+      "failed": 0,
+      "results": 5
+    },
+    {
+      "name": "thc",
+      "kind": "passive",
+      "queries": 1,
+      "answered": 1,
+      "failed": 0,
+      "results": 15
+    },
+    {
+      "name": "tls",
+      "kind": "tls",
+      "queries": 2,
+      "answered": 2,
+      "failed": 0,
+      "results": 2
+    },
+    {
+      "name": "urlscan",
+      "kind": "historical",
+      "queries": 1,
+      "answered": 1,
+      "failed": 0,
+      "results": 0
+    },
+    {
+      "name": "waybackarchive",
+      "kind": "passive",
+      "queries": 1,
+      "answered": 0,
+      "failed": 1,
+      "results": 0,
+      "errors": [
+        "Get \"http://web.archive.org/cdx/search/cdx?url=*.alshehri.dev/*\u0026output=txt\u0026fl=original\u0026collapse=urlkey\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+      ]
+    }
+  ],
+  "endpoints": [
+    {
+      "id": "endpoint:abaeab78dd78d2f8",
+      "location": "alshehri.dev:443",
+      "host": "alshehri.dev",
+      "ip": "104.21.63.190",
+      "port": 443,
+      "environment": "external",
+      "observed": "2026-12-05T20:47:43.345994Z",
+      "tls": {
+        "version": "tls13",
+        "cipher": "TLS_AES_128_GCM_SHA256",
+        "key_exchange": "X25519MLKEM768",
+        "chain": [
+          "cert:094f02835bde26a919248da6af4d8b80bca478e1a081d27b004a52d724abbe15",
+          "cert:1dfc1605fbad358d8bc844f76d15203fac9ca5c1a79fd4857ffaf2864fbebf96",
+          "cert:76b27b80a58027dc3cf1da68dac17010ed93997d0b603e2fadbe85012493b5a7"
+        ],
+        "mode": "ctls"
+      },
+      "terminated_by": "cloudflare",
+      "discovered_via": [
+        "alshehri.dev",
+        "seed → alshehri.dev"
+      ],
+      "assessment": {
+        "findings": [
+          {
+            "function": "key-exchange",
+            "algorithm": "X25519MLKEM768",
+            "quantum_status": "pq-hybrid",
+            "hndl": "protected",
+            "nist_status": "approved",
+            "rule": "kex-pq-hybrid"
+          },
+          {
+            "function": "signature",
+            "algorithm": "ECDSA",
+            "quantum_status": "quantum-vulnerable",
+            "hndl": "not-applicable",
+            "nist_status": "deprecated-2030-disallowed-2035",
+            "replacement": "ML-DSA-65",
+            "rule": "sig-classical"
+          },
+          {
+            "function": "cipher",
+            "algorithm": "TLS_AES_128_GCM_SHA256",
+            "quantum_status": "not-quantum-vulnerable",
+            "hndl": "not-applicable",
+            "nist_status": "approved",
+            "rule": "cipher-symmetric"
+          }
+        ],
+        "agility": {
+          "automated-certificate": true,
+          "hybrid-offered": true,
+          "legacy-protocol-negotiated": false,
+          "shared-key": true,
+          "third-party-terminated": true,
+          "tls13": true
+        },
+        "priority": "P4",
+        "priority_rule": "p4-default",
+        "priority_reason": "reason-p4-no-finding"
+      }
+    },
+    {
+      "id": "endpoint:c5d58f8d3731d539",
+      "location": "house.alshehri.dev:443",
+      "host": "house.alshehri.dev",
+      "ip": "172.67.171.179",
+      "port": 443,
+      "environment": "external",
+      "observed": "2026-12-05T20:47:44.251784Z",
+      "tls": {
+        "version": "tls13",
+        "cipher": "TLS_AES_128_GCM_SHA256",
+        "key_exchange": "X25519MLKEM768",
+        "chain": [
+          "cert:094f02835bde26a919248da6af4d8b80bca478e1a081d27b004a52d724abbe15",
+          "cert:1dfc1605fbad358d8bc844f76d15203fac9ca5c1a79fd4857ffaf2864fbebf96",
+          "cert:76b27b80a58027dc3cf1da68dac17010ed93997d0b603e2fadbe85012493b5a7"
+        ],
+        "mode": "ctls"
+      },
+      "terminated_by": "cloudflare",
+      "discovered_via": [
+        "alshehri.dev",
+        "passive → house.alshehri.dev"
+      ],
+      "assessment": {
+        "findings": [
+          {
+            "function": "key-exchange",
+            "algorithm": "X25519MLKEM768",
+            "quantum_status": "pq-hybrid",
+            "hndl": "protected",
+            "nist_status": "approved",
+            "rule": "kex-pq-hybrid"
+          },
+          {
+            "function": "signature",
+            "algorithm": "ECDSA",
+            "quantum_status": "quantum-vulnerable",
+            "hndl": "not-applicable",
+            "nist_status": "deprecated-2030-disallowed-2035",
+            "replacement": "ML-DSA-65",
+            "rule": "sig-classical"
+          },
+          {
+            "function": "cipher",
+            "algorithm": "TLS_AES_128_GCM_SHA256",
+            "quantum_status": "not-quantum-vulnerable",
+            "hndl": "not-applicable",
+            "nist_status": "approved",
+            "rule": "cipher-symmetric"
+          }
+        ],
+        "agility": {
+          "automated-certificate": true,
+          "hybrid-offered": true,
+          "legacy-protocol-negotiated": false,
+          "shared-key": true,
+          "third-party-terminated": true,
+          "tls13": true
+        },
+        "priority": "P4",
+        "priority_rule": "p4-default",
+        "priority_reason": "reason-p4-no-finding"
+      }
+    }
+  ],
+  "certificates": [
+    {
+      "id": "cert:0059614b135769dce844e855458cd00d9055965603d3ce96fb9b31154c9bbb13",
+      "sha256": "0059614b135769dce844e855458cd00d9055965603d3ce96fb9b31154c9bbb13",
+      "subject_cn": "alshehri.dev",
+      "issuer_cn": "WE1",
+      "issuer_org": [
+        "Google Trust Services"
+      ],
+      "sans": [
+        "alshehri.dev",
+        "taameen-custom.alshehri.dev",
+        "*.taameen-custom.alshehri.dev"
+      ],
+      "serial": "e1a18afcfe254a2713ce872e97509cbd",
+      "not_before": "2026-11-06T16:56:45Z",
+      "not_after": "2027-02-04T17:56:42Z",
+      "public_key_algorithm": "ECDSA",
+      "public_key_bits": 256,
+      "signature_algorithm": "ECDSA-SHA256",
+      "spki_sha256": "89074d1e1edaf9f3625c8823e7ec033ccf38ae54c501e5901f4237d5ba7dbdfe"
+    },
+    {
+      "id": "cert:094f02835bde26a919248da6af4d8b80bca478e1a081d27b004a52d724abbe15",
+      "sha256": "094f02835bde26a919248da6af4d8b80bca478e1a081d27b004a52d724abbe15",
+      "subject_cn": "alshehri.dev",
+      "issuer_cn": "WE1",
+      "issuer_org": [
+        "Google Trust Services"
+      ],
+      "sans": [
+        "alshehri.dev",
+        "house.alshehri.dev",
+        "*.house.alshehri.dev"
+      ],
+      "serial": "148636829f5613390e8189016c1dc41b",
+      "not_before": "2026-11-14T19:54:06Z",
+      "not_after": "2027-02-12T20:54:03Z",
+      "public_key_algorithm": "ECDSA",
+      "public_key_bits": 256,
+      "signature_algorithm": "ECDSA-SHA256",
+      "spki_sha256": "648c2034e265bf271ac2d5eb69568c7ef122d9b4fb3cb212b7e60f9644d40284"
+    },
+    {
+      "id": "cert:1dfc1605fbad358d8bc844f76d15203fac9ca5c1a79fd4857ffaf2864fbebf96",
+      "sha256": "1dfc1605fbad358d8bc844f76d15203fac9ca5c1a79fd4857ffaf2864fbebf96",
+      "subject_cn": "WE1",
+      "subject_org": [
+        "Google Trust Services"
+      ],
+      "issuer_cn": "GTS Root R4",
+      "issuer_org": [
+        "Google Trust Services LLC"
+      ],
+      "serial": "7ff31977972c224a76155d13b6d685e3",
+      "not_before": "2023-12-13T09:00:00Z",
+      "not_after": "2029-02-20T14:00:00Z",
+      "public_key_algorithm": "ECDSA",
+      "public_key_bits": 256,
+      "signature_algorithm": "ECDSA-SHA384",
+      "spki_sha256": "908769e8d34477cc2cba0632c88605b22d7294c0840f78596d247c645b1afc0e"
+    },
+    {
+      "id": "cert:3e0642ed6fd22121fbc21372560241f9ae03ef9600c3ad83c7048602a9f99cc4",
+      "sha256": "3e0642ed6fd22121fbc21372560241f9ae03ef9600c3ad83c7048602a9f99cc4",
+      "subject_cn": "alshehri.dev",
+      "issuer_cn": "WE1",
+      "issuer_org": [
+        "Google Trust Services"
+      ],
+      "sans": [
+        "alshehri.dev",
+        "taameen-kumo.alshehri.dev",
+        "*.taameen-kumo.alshehri.dev"
+      ],
+      "serial": "17fb74d21abd78cd0ecfb827f9e8e55b",
+      "not_before": "2026-11-06T16:57:08Z",
+      "not_after": "2027-02-04T17:57:05Z",
+      "public_key_algorithm": "ECDSA",
+      "public_key_bits": 256,
+      "signature_algorithm": "ECDSA-SHA256",
+      "spki_sha256": "6f4726bf9b6be8b9445ee61f900a8f8dfc60d0d1739e6e2f31bfa221197d7b4f"
+    },
+    {
+      "id": "cert:52d8590bc974ad969f4e3c7ef1fbd006724b2b01d711e5d497a54b2742760c4f",
+      "sha256": "52d8590bc974ad969f4e3c7ef1fbd006724b2b01d711e5d497a54b2742760c4f",
+      "subject_cn": "alshehri.dev",
+      "issuer_cn": "WE1",
+      "issuer_org": [
+        "Google Trust Services"
+      ],
+      "sans": [
+        "alshehri.dev",
+        "taameen.alshehri.dev",
+        "*.taameen.alshehri.dev"
+      ],
+      "serial": "d70c9734e631b8130e9f47080f54715b",
+      "not_before": "2026-11-06T17:28:00Z",
+      "not_after": "2027-02-04T18:27:55Z",
+      "public_key_algorithm": "ECDSA",
+      "public_key_bits": 256,
+      "signature_algorithm": "ECDSA-SHA256",
+      "spki_sha256": "3ae3a9c6d3163e7739c85f285da2144a8cbb0fbea3390676f1eeb6089b6958e4"
+    },
+    {
+      "id": "cert:609aed4c22d31cf783625b3e63b83e34a1704095f4b953904a8c0b5283723f30",
+      "sha256": "609aed4c22d31cf783625b3e63b83e34a1704095f4b953904a8c0b5283723f30",
+      "subject_cn": "alshehri.dev",
+      "issuer_cn": "WR1",
+      "issuer_org": [
+        "Google Trust Services"
+      ],
+      "sans": [
+        "alshehri.dev",
+        "taameen.alshehri.dev",
+        "*.taameen.alshehri.dev"
+      ],
+      "serial": "e77d06dc7bc23e2e13d7ea96dc375c42",
+      "not_before": "2026-11-06T17:27:49Z",
+      "not_after": "2027-02-04T18:25:39Z",
+      "public_key_algorithm": "RSA",
+      "public_key_bits": 2048,
+      "signature_algorithm": "SHA256-RSA",
+      "spki_sha256": "32843171afc93372e53fbd5071ec4b25585e0da40d0934afb39b18487ed55efd"
+    },
+    {
+      "id": "cert:65ee1248ee066fe30c1e752da1624147a41eb597e2d5d8636ced606091eea200",
+      "sha256": "65ee1248ee066fe30c1e752da1624147a41eb597e2d5d8636ced606091eea200",
+      "subject_cn": "alshehri.dev",
+      "issuer_cn": "WE1",
+      "issuer_org": [
+        "Google Trust Services"
+      ],
+      "sans": [
+        "alshehri.dev",
+        "*.alshehri.dev"
+      ],
+      "serial": "75cb7108919a347a0eb9bb046dcffa24",
+      "not_before": "2026-11-06T17:53:14Z",
+      "not_after": "2027-02-04T18:53:10Z",
+      "public_key_algorithm": "ECDSA",
+      "public_key_bits": 256,
+      "signature_algorithm": "ECDSA-SHA256",
+      "spki_sha256": "96aa9a190b17a77ef27b9f453256c8029c1ca77ed281de709b01bf407c969533"
+    },
+    {
+      "id": "cert:76b27b80a58027dc3cf1da68dac17010ed93997d0b603e2fadbe85012493b5a7",
+      "sha256": "76b27b80a58027dc3cf1da68dac17010ed93997d0b603e2fadbe85012493b5a7",
+      "subject_cn": "GTS Root R4",
+      "subject_org": [
+        "Google Trust Services LLC"
+      ],
+      "issuer_cn": "GlobalSign Root CA",
+      "issuer_org": [
+        "GlobalSign nv-sa"
+      ],
+      "serial": "7fe530bf331343bedd821610493d8a1b",
+      "not_before": "2023-11-15T03:43:21Z",
+      "not_after": "2028-01-28T00:00:42Z",
+      "public_key_algorithm": "ECDSA",
+      "public_key_bits": 384,
+      "signature_algorithm": "SHA256-RSA",
+      "spki_sha256": "9847e5653e5e9e847516e5cb818606aa7544a19be67fd7366d506988e8d84347"
+    },
+    {
+      "id": "cert:80cdd672e91147dbf785db390d89924bced6a95e7bbf59e864cb5146e03e0859",
+      "sha256": "80cdd672e91147dbf785db390d89924bced6a95e7bbf59e864cb5146e03e0859",
+      "subject_cn": "alshehri.dev",
+      "issuer_cn": "WR1",
+      "issuer_org": [
+        "Google Trust Services"
+      ],
+      "sans": [
+        "alshehri.dev",
+        "www.alshehri.dev",
+        "*.www.alshehri.dev"
+      ],
+      "serial": "89acaa2cf5346a741325504ae2410acc",
+      "not_before": "2026-11-06T17:53:08Z",
+      "not_after": "2027-02-04T18:50:57Z",
+      "public_key_algorithm": "RSA",
+      "public_key_bits": 2048,
+      "signature_algorithm": "SHA256-RSA",
+      "spki_sha256": "cbfa71b302dfb4e194c73ca7e2fb15f53948db9501d8abc5e84acf6614d69c66"
+    },
+    {
+      "id": "cert:8685993b4e13344948eeb6b597fa12941efaa9261ab65e36134856a74608e9aa",
+      "sha256": "8685993b4e13344948eeb6b597fa12941efaa9261ab65e36134856a74608e9aa",
+      "subject_cn": "alshehri.dev",
+      "issuer_cn": "Cloudflare TLS Issuing ECC CA 4",
+      "issuer_org": [
+        "SSL Corporation"
+      ],
+      "sans": [
+        "alshehri.dev",
+        "*.alshehri.dev"
+      ],
+      "serial": "2cb2c7a122b22629a6349f2097942c8e",
+      "not_before": "2026-11-06T17:46:41Z",
+      "not_after": "2027-02-04T17:53:27Z",
+      "public_key_algorithm": "ECDSA",
+      "public_key_bits": 256,
+      "signature_algorithm": "ECDSA-SHA256",
+      "spki_sha256": "705ab5f9797757c618d327e78cd49d12dcac7a6c191bcb0a1a9f818f449705b8"
+    },
+    {
+      "id": "cert:93b2d950fc589783326304a04f1eccd18581333510fdf3dd7312237d1f6462dd",
+      "sha256": "93b2d950fc589783326304a04f1eccd18581333510fdf3dd7312237d1f6462dd",
+      "subject_cn": "alshehri.dev",
+      "issuer_cn": "YE2",
+      "issuer_org": [
+        "Let's Encrypt"
+      ],
+      "sans": [
+        "*.alshehri.dev",
+        "alshehri.dev"
+      ],
+      "serial": "665944718ed1a7d69f69df8d6fe27e8e685",
+      "not_before": "2026-11-06T16:58:10Z",
+      "not_after": "2027-02-04T16:58:09Z",
+      "public_key_algorithm": "ECDSA",
+      "public_key_bits": 256,
+      "signature_algorithm": "ECDSA-SHA384",
+      "spki_sha256": "e23d2912c6fc6ae0a7eb6e75842f7f2f1c5110fe1e0e409ad45ebad2e8665cad"
+    },
+    {
+      "id": "cert:a3d2c1c630a837017f20404855ac6a1249b2cbfa495ef86d3b13e486d95df8e6",
+      "sha256": "a3d2c1c630a837017f20404855ac6a1249b2cbfa495ef86d3b13e486d95df8e6",
+      "subject_cn": "alshehri.dev",
+      "issuer_cn": "WR1",
+      "issuer_org": [
+        "Google Trust Services"
+      ],
+      "sans": [
+        "alshehri.dev",
+        "*.alshehri.dev"
+      ],
+      "serial": "fb29db0fb5d722c70e9ea4a8df1170b2",
+      "not_before": "2026-11-06T17:53:04Z",
+      "not_after": "2027-02-04T18:50:56Z",
+      "public_key_algorithm": "RSA",
+      "public_key_bits": 2048,
+      "signature_algorithm": "SHA256-RSA",
+      "spki_sha256": "3e7444022ced4b806c82d9de0dd020a0f91a15bb8390ab8d08a1fa3fc470336f"
+    },
+    {
+      "id": "cert:c36e61daad577c9ffcac708631762b3e4c96d559368f499dd3dac756cf748641",
+      "sha256": "c36e61daad577c9ffcac708631762b3e4c96d559368f499dd3dac756cf748641",
+      "subject_cn": "alshehri.dev",
+      "issuer_cn": "WR1",
+      "issuer_org": [
+        "Google Trust Services"
+      ],
+      "sans": [
+        "alshehri.dev",
+        "taameen-custom.alshehri.dev",
+        "*.taameen-custom.alshehri.dev"
+      ],
+      "serial": "2172220720525a660e2c8b6986ab48b2",
+      "not_before": "2026-11-06T16:56:36Z",
+      "not_after": "2027-02-04T17:54:24Z",
+      "public_key_algorithm": "RSA",
+      "public_key_bits": 2048,
+      "signature_algorithm": "SHA256-RSA",
+      "spki_sha256": "593112a3f03e5140a57e0c4263dadf322a8d912cd4468bf09a389e180b74a4ed"
+    },
+    {
+      "id": "cert:ce916952e458a5da735e9220171cd17dff80d40896962d34019b18987024ac51",
+      "sha256": "ce916952e458a5da735e9220171cd17dff80d40896962d34019b18987024ac51",
+      "subject_cn": "alshehri.dev",
+      "issuer_cn": "WR1",
+      "issuer_org": [
+        "Google Trust Services"
+      ],
+      "sans": [
+        "alshehri.dev",
+        "taameen-kumo.alshehri.dev",
+        "*.taameen-kumo.alshehri.dev"
+      ],
+      "serial": "174ffab4ad92d3db0ed708ac99520f36",
+      "not_before": "2026-11-06T16:56:59Z",
+      "not_after": "2027-02-04T17:54:49Z",
+      "public_key_algorithm": "RSA",
+      "public_key_bits": 2048,
+      "signature_algorithm": "SHA256-RSA",
+      "spki_sha256": "200dc02091c887d816b310b3c44b54b9927f71575e77535817bb795e24e8cb12"
+    },
+    {
+      "id": "cert:d02be12dc0ef40fb9066e7b8ffae87323c8fef3bc627f69f2a0f3e2a6c3c7c4b",
+      "sha256": "d02be12dc0ef40fb9066e7b8ffae87323c8fef3bc627f69f2a0f3e2a6c3c7c4b",
+      "subject_cn": "alshehri.dev",
+      "issuer_cn": "WR1",
+      "issuer_org": [
+        "Google Trust Services"
+      ],
+      "sans": [
+        "alshehri.dev",
+        "house.alshehri.dev",
+        "*.house.alshehri.dev"
+      ],
+      "serial": "6b08ac36ad3fc1800efff5c3791eb91d",
+      "not_before": "2026-11-14T19:53:57Z",
+      "not_after": "2027-02-12T20:51:47Z",
+      "public_key_algorithm": "RSA",
+      "public_key_bits": 2048,
+      "signature_algorithm": "SHA256-RSA",
+      "spki_sha256": "79cd7ab3a2b6e1ba1c77a44624bfd8826404fd83112813218b738e3cf3a5142d"
+    },
+    {
+      "id": "cert:e49a4eb88a4f70479494f45f0d103778ac424584a5e7e5a9e44f27ddfbd1b98f",
+      "sha256": "e49a4eb88a4f70479494f45f0d103778ac424584a5e7e5a9e44f27ddfbd1b98f",
+      "subject_cn": "alshehri.dev",
+      "issuer_cn": "WE1",
+      "issuer_org": [
+        "Google Trust Services"
+      ],
+      "sans": [
+        "alshehri.dev",
+        "www.alshehri.dev",
+        "*.www.alshehri.dev"
+      ],
+      "serial": "aa3d25f395beb69e0e478a36ba4a326f",
+      "not_before": "2026-11-06T17:53:17Z",
+      "not_after": "2027-02-04T18:53:14Z",
+      "public_key_algorithm": "ECDSA",
+      "public_key_bits": 256,
+      "signature_algorithm": "ECDSA-SHA256",
+      "spki_sha256": "12250041b5c48662fef83d60eea3e988a981b58103831aa6ec98ddf47d6e6e65"
+    }
+  ],
+  "graph": {
+    "nodes": [
+      {
+        "id": "apex:alshehri.dev",
+        "type": "apex",
+        "name": "alshehri.dev",
+        "state": "in-scope",
+        "reason": "scope-seed",
+        "depth": 0,
+        "first_seen": "2026-12-05T20:47:22.359016Z"
+      },
+      {
+        "id": "host:alshehri.dev",
+        "type": "host",
+        "name": "alshehri.dev",
+        "state": "in-scope",
+        "reason": "scope-seed",
+        "depth": 0,
+        "resolves": true,
+        "first_seen": "2026-12-05T20:47:22.359023Z"
+      },
+      {
+        "id": "host:api.alshehri.dev",
+        "type": "host",
+        "name": "api.alshehri.dev",
+        "state": "in-scope",
+        "reason": "scope-retired",
+        "depth": 1,
+        "resolves": false,
+        "first_seen": "2026-12-05T20:47:44.139265Z"
+      },
+      {
+        "id": "host:api.samaralayoun.alshehri.dev",
+        "type": "host",
+        "name": "api.samaralayoun.alshehri.dev",
+        "state": "in-scope",
+        "reason": "scope-retired",
+        "depth": 1,
+        "resolves": false,
+        "first_seen": "2026-12-05T20:47:44.139333Z"
+      },
+      {
+        "id": "host:app.samaralayoun.alshehri.dev",
+        "type": "host",
+        "name": "app.samaralayoun.alshehri.dev",
+        "state": "in-scope",
+        "reason": "scope-retired",
+        "depth": 1,
+        "resolves": false,
+        "first_seen": "2026-12-05T20:47:44.139335Z"
+      },
+      {
+        "id": "host:brian.ns.cloudflare.com",
+        "type": "host",
+        "name": "brian.ns.cloudflare.com",
+        "state": "third-party",
+        "reason": "scope-third-ns",
+        "depth": 1,
+        "provider": "cloudflare.com",
+        "provider_kind": "dns",
+        "first_seen": "2026-12-05T20:47:44.139498Z"
+      },
+      {
+        "id": "host:gpt.alshehri.dev",
+        "type": "host",
+        "name": "gpt.alshehri.dev",
+        "state": "in-scope",
+        "reason": "scope-retired",
+        "depth": 1,
+        "resolves": false,
+        "first_seen": "2026-12-05T20:47:44.139267Z"
+      },
+      {
+        "id": "host:house.alshehri.dev",
+        "type": "host",
+        "name": "house.alshehri.dev",
+        "state": "in-scope",
+        "reason": "scope-under-apex",
+        "depth": 1,
+        "resolves": true,
+        "first_seen": "2026-12-05T20:47:44.139269Z"
+      },
+      {
+        "id": "host:mail.alshehri.dev",
+        "type": "host",
+        "name": "mail.alshehri.dev",
+        "state": "in-scope",
+        "reason": "scope-retired",
+        "depth": 1,
+        "resolves": false,
+        "first_seen": "2026-12-05T20:47:44.13927Z"
+      },
+      {
+        "id": "host:mary.ns.cloudflare.com",
+        "type": "host",
+        "name": "mary.ns.cloudflare.com",
+        "state": "third-party",
+        "reason": "scope-third-ns",
+        "depth": 1,
+        "provider": "cloudflare.com",
+        "provider_kind": "dns",
+        "first_seen": "2026-12-05T20:47:44.1395Z"
+      },
+      {
+        "id": "host:route1.mx.cloudflare.net",
+        "type": "host",
+        "name": "route1.mx.cloudflare.net",
+        "state": "third-party",
+        "reason": "scope-third-mx",
+        "depth": 1,
+        "provider": "mx.cloudflare.net",
+        "provider_kind": "mail",
+        "first_seen": "2026-12-05T20:47:44.139492Z"
+      },
+      {
+        "id": "host:route2.mx.cloudflare.net",
+        "type": "host",
+        "name": "route2.mx.cloudflare.net",
+        "state": "third-party",
+        "reason": "scope-third-mx",
+        "depth": 1,
+        "provider": "mx.cloudflare.net",
+        "provider_kind": "mail",
+        "first_seen": "2026-12-05T20:47:44.139491Z"
+      },
+      {
+        "id": "host:route3.mx.cloudflare.net",
+        "type": "host",
+        "name": "route3.mx.cloudflare.net",
+        "state": "third-party",
+        "reason": "scope-third-mx",
+        "depth": 1,
+        "provider": "mx.cloudflare.net",
+        "provider_kind": "mail",
+        "first_seen": "2026-12-05T20:47:44.139488Z"
+      },
+      {
+        "id": "host:samaralayoun.alshehri.dev",
+        "type": "host",
+        "name": "samaralayoun.alshehri.dev",
+        "state": "in-scope",
+        "reason": "scope-retired",
+        "depth": 1,
+        "resolves": false,
+        "first_seen": "2026-12-05T20:47:44.139273Z"
+      },
+      {
+        "id": "host:shop.samaralayoun.alshehri.dev",
+        "type": "host",
+        "name": "shop.samaralayoun.alshehri.dev",
+        "state": "in-scope",
+        "reason": "scope-retired",
+        "depth": 1,
+        "resolves": false,
+        "first_seen": "2026-12-05T20:47:44.139337Z"
+      },
+      {
+        "id": "host:staging.samaralayoun.alshehri.dev",
+        "type": "host",
+        "name": "staging.samaralayoun.alshehri.dev",
+        "state": "in-scope",
+        "reason": "scope-retired",
+        "depth": 1,
+        "resolves": false,
+        "first_seen": "2026-12-05T20:47:44.139338Z"
+      },
+      {
+        "id": "host:taameen-custom.alshehri.dev",
+        "type": "host",
+        "name": "taameen-custom.alshehri.dev",
+        "state": "candidate",
+        "reason": "scope-candidate-cap",
+        "depth": 1,
+        "first_seen": "2026-12-05T20:47:44.139346Z"
+      },
+      {
+        "id": "host:taameen-kumo.alshehri.dev",
+        "type": "host",
+        "name": "taameen-kumo.alshehri.dev",
+        "state": "candidate",
+        "reason": "scope-candidate-cap",
+        "depth": 1,
+        "first_seen": "2026-12-05T20:47:44.139351Z"
+      },
+      {
+        "id": "host:taameen.alshehri.dev",
+        "type": "host",
+        "name": "taameen.alshehri.dev",
+        "state": "candidate",
+        "reason": "scope-candidate-cap",
+        "depth": 1,
+        "first_seen": "2026-12-05T20:47:44.139341Z"
+      },
+      {
+        "id": "host:test.samaralayoun.alshehri.dev",
+        "type": "host",
+        "name": "test.samaralayoun.alshehri.dev",
+        "state": "in-scope",
+        "reason": "scope-retired",
+        "depth": 1,
+        "resolves": false,
+        "first_seen": "2026-12-05T20:47:44.139339Z"
+      },
+      {
+        "id": "host:www.alshehri.dev",
+        "type": "host",
+        "name": "www.alshehri.dev",
+        "state": "candidate",
+        "reason": "scope-candidate-cap",
+        "depth": 1,
+        "first_seen": "2026-12-05T20:47:44.139352Z"
+      },
+      {
+        "id": "ip:104.21.63.190",
+        "type": "ip",
+        "name": "104.21.63.190",
+        "state": "in-scope",
+        "depth": 0,
+        "provider": "cloudflare",
+        "provider_kind": "waf",
+        "first_seen": "2026-12-05T20:47:43.345912Z"
+      },
+      {
+        "id": "ip:172.67.171.179",
+        "type": "ip",
+        "name": "172.67.171.179",
+        "state": "in-scope",
+        "depth": 1,
+        "provider": "cloudflare",
+        "provider_kind": "waf",
+        "first_seen": "2026-12-05T20:47:44.251763Z"
+      },
+      {
+        "id": "vendor:cloudflare",
+        "type": "vendor",
+        "name": "cloudflare",
+        "state": "third-party",
+        "reason": "scope-third-cdn",
+        "depth": 0,
+        "first_seen": "2026-12-05T20:47:43.345988Z"
+      }
+    ],
+    "edges": [
+      {
+        "from": "apex:alshehri.dev",
+        "to": "host:alshehri.dev",
+        "via": "seed",
+        "time": "2026-12-05T20:47:22.359027Z"
+      },
+      {
+        "from": "host:alshehri.dev",
+        "to": "ip:104.21.63.190",
+        "via": "a",
+        "source": "dns",
+        "time": "2026-12-05T20:47:43.345971Z"
+      },
+      {
+        "from": "host:alshehri.dev",
+        "to": "vendor:cloudflare",
+        "via": "terminated-by",
+        "source": "cdncheck",
+        "evidence": "104.21.63.190",
+        "time": "2026-12-05T20:47:43.345989Z"
+      },
+      {
+        "from": "apex:alshehri.dev",
+        "to": "host:alshehri.dev",
+        "via": "passive",
+        "source": "thc",
+        "evidence": "thc",
+        "time": "2026-12-05T20:47:44.139263Z"
+      },
+      {
+        "from": "apex:alshehri.dev",
+        "to": "host:api.alshehri.dev",
+        "via": "passive",
+        "source": "thc",
+        "evidence": "thc",
+        "time": "2026-12-05T20:47:44.139266Z"
+      },
+      {
+        "from": "apex:alshehri.dev",
+        "to": "host:gpt.alshehri.dev",
+        "via": "passive",
+        "source": "thc",
+        "evidence": "thc",
+        "time": "2026-12-05T20:47:44.139267Z"
+      },
+      {
+        "from": "apex:alshehri.dev",
+        "to": "host:house.alshehri.dev",
+        "via": "passive",
+        "source": "thc",
+        "evidence": "thc",
+        "time": "2026-12-05T20:47:44.139269Z"
+      },
+      {
+        "from": "apex:alshehri.dev",
+        "to": "host:mail.alshehri.dev",
+        "via": "passive",
+        "source": "thc",
+        "evidence": "thc",
+        "time": "2026-12-05T20:47:44.13927Z"
+      },
+      {
+        "from": "apex:alshehri.dev",
+        "to": "host:samaralayoun.alshehri.dev",
+        "via": "passive",
+        "source": "thc",
+        "evidence": "thc",
+        "time": "2026-12-05T20:47:44.139275Z"
+      },
+      {
+        "from": "apex:alshehri.dev",
+        "to": "host:api.samaralayoun.alshehri.dev",
+        "via": "passive",
+        "source": "thc",
+        "evidence": "thc",
+        "time": "2026-12-05T20:47:44.139334Z"
+      },
+      {
+        "from": "apex:alshehri.dev",
+        "to": "host:app.samaralayoun.alshehri.dev",
+        "via": "passive",
+        "source": "thc",
+        "evidence": "thc",
+        "time": "2026-12-05T20:47:44.139336Z"
+      },
+      {
+        "from": "apex:alshehri.dev",
+        "to": "host:shop.samaralayoun.alshehri.dev",
+        "via": "passive",
+        "source": "thc",
+        "evidence": "thc",
+        "time": "2026-12-05T20:47:44.139337Z"
+      },
+      {
+        "from": "apex:alshehri.dev",
+        "to": "host:staging.samaralayoun.alshehri.dev",
+        "via": "passive",
+        "source": "thc",
+        "evidence": "thc",
+        "time": "2026-12-05T20:47:44.139338Z"
+      },
+      {
+        "from": "apex:alshehri.dev",
+        "to": "host:test.samaralayoun.alshehri.dev",
+        "via": "passive",
+        "source": "thc",
+        "evidence": "thc",
+        "time": "2026-12-05T20:47:44.13934Z"
+      },
+      {
+        "from": "apex:alshehri.dev",
+        "to": "host:taameen.alshehri.dev",
+        "via": "passive",
+        "source": "thc",
+        "evidence": "thc",
+        "time": "2026-12-05T20:47:44.139345Z"
+      },
+      {
+        "from": "apex:alshehri.dev",
+        "to": "host:taameen-custom.alshehri.dev",
+        "via": "passive",
+        "source": "thc",
+        "evidence": "thc",
+        "time": "2026-12-05T20:47:44.13935Z"
+      },
+      {
+        "from": "apex:alshehri.dev",
+        "to": "host:taameen-kumo.alshehri.dev",
+        "via": "passive",
+        "source": "thc",
+        "evidence": "thc",
+        "time": "2026-12-05T20:47:44.139352Z"
+      },
+      {
+        "from": "apex:alshehri.dev",
+        "to": "host:www.alshehri.dev",
+        "via": "passive",
+        "source": "thc",
+        "evidence": "thc",
+        "time": "2026-12-05T20:47:44.139353Z"
+      },
+      {
+        "from": "apex:alshehri.dev",
+        "to": "host:app.samaralayoun.alshehri.dev",
+        "via": "ct",
+        "source": "crtsh",
+        "evidence": "crt.sh id 26276550554, not after 2026-08-10T07:15:56",
+        "time": "2026-12-05T20:47:44.139355Z"
+      },
+      {
+        "from": "apex:alshehri.dev",
+        "to": "host:test.samaralayoun.alshehri.dev",
+        "via": "ct",
+        "source": "crtsh",
+        "evidence": "crt.sh id 26276560553, not after 2026-08-10T07:15:55",
+        "time": "2026-12-05T20:47:44.139355Z"
+      },
+      {
+        "from": "apex:alshehri.dev",
+        "to": "host:shop.samaralayoun.alshehri.dev",
+        "via": "ct",
+        "source": "crtsh",
+        "evidence": "crt.sh id 26276561790, not after 2026-08-10T07:15:54",
+        "time": "2026-12-05T20:47:44.139356Z"
+      },
+      {
+        "from": "apex:alshehri.dev",
+        "to": "host:api.samaralayoun.alshehri.dev",
+        "via": "ct",
+        "source": "crtsh",
+        "evidence": "crt.sh id 26276572520, not after 2026-08-10T07:15:53",
+        "time": "2026-12-05T20:47:44.139356Z"
+      },
+      {
+        "from": "apex:alshehri.dev",
+        "to": "host:staging.samaralayoun.alshehri.dev",
+        "via": "ct",
+        "source": "crtsh",
+        "evidence": "crt.sh id 26276572138, not after 2026-08-10T07:15:53",
+        "time": "2026-12-05T20:47:44.139357Z"
+      },
+      {
+        "from": "apex:alshehri.dev",
+        "to": "host:alshehri.dev",
+        "via": "ct",
+        "source": "crtsh",
+        "evidence": "crt.sh id 25981751515, not after 2026-07-30T16:40:54",
+        "time": "2026-12-05T20:47:44.139358Z"
+      },
+      {
+        "from": "apex:alshehri.dev",
+        "to": "host:samaralayoun.alshehri.dev",
+        "via": "ct",
+        "source": "crtsh",
+        "evidence": "crt.sh id 25959773900, not after 2026-07-29T23:07:27",
+        "time": "2026-12-05T20:47:44.139359Z"
+      },
+      {
+        "from": "apex:alshehri.dev",
+        "to": "host:mail.alshehri.dev",
+        "via": "ct",
+        "source": "crtsh",
+        "evidence": "crt.sh id 25859048320, not after 2026-07-26T21:09:00",
+        "time": "2026-12-05T20:47:44.13936Z"
+      },
+      {
+        "from": "apex:alshehri.dev",
+        "to": "host:api.alshehri.dev",
+        "via": "ct",
+        "source": "crtsh",
+        "evidence": "crt.sh id 25820040957, not after 2026-07-25T17:32:17",
+        "time": "2026-12-05T20:47:44.13936Z"
+      },
+      {
+        "from": "apex:alshehri.dev",
+        "to": "host:gpt.alshehri.dev",
+        "via": "ct",
+        "source": "crtsh",
+        "evidence": "crt.sh id 25754541695, not after 2026-07-23T18:36:19",
+        "time": "2026-12-05T20:47:44.139361Z"
+      },
+      {
+        "from": "apex:alshehri.dev",
+        "to": "host:www.alshehri.dev",
+        "via": "ct",
+        "source": "crtsh",
+        "evidence": "crt.sh id 2767843200, not after 2020-07-23T20:58:12",
+        "time": "2026-12-05T20:47:44.139365Z"
+      },
+      {
+        "from": "apex:alshehri.dev",
+        "to": "host:taameen-custom.alshehri.dev",
+        "via": "ct",
+        "source": "certspotter",
+        "evidence": "certspotter issuance 18213115809, not after 2027-02-04T17:54:24Z",
+        "time": "2026-12-05T20:47:44.139376Z"
+      },
+      {
+        "from": "apex:alshehri.dev",
+        "to": "host:taameen-kumo.alshehri.dev",
+        "via": "ct",
+        "source": "certspotter",
+        "evidence": "certspotter issuance 18213129683, not after 2027-02-04T17:54:49Z",
+        "time": "2026-12-05T20:47:44.139379Z"
+      },
+      {
+        "from": "apex:alshehri.dev",
+        "to": "host:taameen.alshehri.dev",
+        "via": "ct",
+        "source": "certspotter",
+        "evidence": "certspotter issuance 18213596551, not after 2027-02-04T18:27:55Z",
+        "time": "2026-12-05T20:47:44.139381Z"
+      },
+      {
+        "from": "apex:alshehri.dev",
+        "to": "host:house.alshehri.dev",
+        "via": "ct",
+        "source": "certspotter",
+        "evidence": "certspotter issuance 18381703080, not after 2027-02-12T20:54:03Z",
+        "time": "2026-12-05T20:47:44.139386Z"
+      },
+      {
+        "from": "apex:alshehri.dev",
+        "to": "host:route3.mx.cloudflare.net",
+        "via": "mx",
+        "source": "dns",
+        "evidence": "MX route3.mx.cloudflare.net",
+        "time": "2026-12-05T20:47:44.139489Z"
+      },
+      {
+        "from": "apex:alshehri.dev",
+        "to": "host:route2.mx.cloudflare.net",
+        "via": "mx",
+        "source": "dns",
+        "evidence": "MX route2.mx.cloudflare.net",
+        "time": "2026-12-05T20:47:44.139491Z"
+      },
+      {
+        "from": "apex:alshehri.dev",
+        "to": "host:route1.mx.cloudflare.net",
+        "via": "mx",
+        "source": "dns",
+        "evidence": "MX route1.mx.cloudflare.net",
+        "time": "2026-12-05T20:47:44.139496Z"
+      },
+      {
+        "from": "apex:alshehri.dev",
+        "to": "host:brian.ns.cloudflare.com",
+        "via": "ns",
+        "source": "dns",
+        "evidence": "NS brian.ns.cloudflare.com",
+        "time": "2026-12-05T20:47:44.139499Z"
+      },
+      {
+        "from": "apex:alshehri.dev",
+        "to": "host:mary.ns.cloudflare.com",
+        "via": "ns",
+        "source": "dns",
+        "evidence": "NS mary.ns.cloudflare.com",
+        "time": "2026-12-05T20:47:44.1395Z"
+      },
+      {
+        "from": "host:house.alshehri.dev",
+        "to": "ip:172.67.171.179",
+        "via": "a",
+        "source": "dns",
+        "time": "2026-12-05T20:47:44.251771Z"
+      },
+      {
+        "from": "host:house.alshehri.dev",
+        "to": "vendor:cloudflare",
+        "via": "terminated-by",
+        "source": "cdncheck",
+        "evidence": "172.67.171.179",
+        "time": "2026-12-05T20:47:44.251773Z"
+      }
+    ]
+  },
+  "labels": {
+    "approved": {
+      "en": "Approved",
+      "ar": "معتمد"
+    },
+    "automated-certificate": {
+      "en": "Certificate looks automated (ACME issuer or ≤ 90 days)",
+      "ar": "الشهادة تبدو مؤتمتة (جهة ACME أو مدة ≤ 90 يوماً)"
+    },
+    "cipher": {
+      "en": "Symmetric cipher",
+      "ar": "التشفير المتماثل"
+    },
+    "deprecated-2030-disallowed-2035": {
+      "en": "Deprecated after 2030, disallowed after 2035 (NIST IR 8547)",
+      "ar": "مُهمَل بعد 2030، وممنوع بعد 2035 (NIST IR 8547)"
+    },
+    "disallowed-2030": {
+      "en": "Disallowed after 2030 (112-bit strength, NIST IR 8547)",
+      "ar": "ممنوع بعد 2030 (قوة 112 بت، NIST IR 8547)"
+    },
+    "expired-certificate": {
+      "en": "Expired certificate",
+      "ar": "شهادة منتهية الصلاحية"
+    },
+    "exposed": {
+      "en": "Exposed: traffic recorded today can be decrypted later",
+      "ar": "مكشوف: يمكن فك تشفير البيانات المسجّلة اليوم لاحقاً"
+    },
+    "hybrid-offered": {
+      "en": "Hybrid post-quantum group accepted",
+      "ar": "مجموعة هجينة مقاومة للحوسبة الكمية مقبولة"
+    },
+    "key-exchange": {
+      "en": "Key exchange",
+      "ar": "تبادل المفاتيح"
+    },
+    "legacy-protocol": {
+      "en": "Legacy protocol version (SSLv3 / TLS 1.0 / 1.1)",
+      "ar": "إصدار بروتوكول قديم (SSLv3 / TLS 1.0 / 1.1)"
+    },
+    "legacy-protocol-negotiated": {
+      "en": "Legacy protocol negotiated",
+      "ar": "تم التفاوض على بروتوكول قديم"
+    },
+    "not-applicable": {
+      "en": "Not applicable",
+      "ar": "لا ينطبق"
+    },
+    "not-quantum-vulnerable": {
+      "en": "Not quantum-vulnerable",
+      "ar": "غير معرّض لخطر الحوسبة الكمية"
+    },
+    "not-standard": {
+      "en": "Not a standard",
+      "ar": "غير معياري"
+    },
+    "post-quantum": {
+      "en": "Post-quantum",
+      "ar": "مقاوم للحوسبة الكمية"
+    },
+    "pq-hybrid": {
+      "en": "Post-quantum hybrid",
+      "ar": "هجين مقاوم للحوسبة الكمية"
+    },
+    "pre-standard-hybrid": {
+      "en": "Pre-standard hybrid (move to the standard group)",
+      "ar": "هجين سابق للمعيار (يُنقل إلى المجموعة المعيارية)"
+    },
+    "protected": {
+      "en": "Protected",
+      "ar": "محمي"
+    },
+    "quantum-vulnerable": {
+      "en": "Quantum-vulnerable",
+      "ar": "معرّض لخطر الحوسبة الكمية"
+    },
+    "reason-p1-long-lived": {
+      "en": "Quantum-vulnerable key exchange on a system with long-lived confidential data",
+      "ar": "تبادل مفاتيح معرّض للخطر على نظام يحمل بيانات سرية طويلة الأمد"
+    },
+    "reason-p2-below-tls13": {
+      "en": "TLS below 1.3: cannot negotiate a hybrid group at all",
+      "ar": "إصدار TLS أقل من 1.3: لا يمكنه التفاوض على مجموعة هجينة"
+    },
+    "reason-p2-needs-sensitivity": {
+      "en": "Quantum-vulnerable key exchange, internet-facing; needs sensitivity input",
+      "ar": "تبادل مفاتيح معرّض للخطر ومكشوف على الإنترنت؛ يلزم إدخال الحساسية"
+    },
+    "reason-p3-internal": {
+      "en": "Quantum-vulnerable key exchange, internal",
+      "ar": "تبادل مفاتيح معرّض للخطر، داخلي"
+    },
+    "reason-p3-vendor": {
+      "en": "Quantum-vulnerable key exchange terminated by a vendor; waiting on the vendor",
+      "ar": "تبادل مفاتيح معرّض للخطر يُنهى لدى مورّد؛ بانتظار المورّد"
+    },
+    "reason-p4-no-finding": {
+      "en": "No key-exchange finding; certificates tracked (no post-quantum option yet)",
+      "ar": "لا ملاحظة على تبادل المفاتيح؛ الشهادات قيد المتابعة (لا بديل مقاوم بعد)"
+    },
+    "scope-candidate-asn": {
+      "en": "Network holder name resembles the institution",
+      "ar": "اسم مالك الشبكة يشبه اسم المؤسسة"
+    },
+    "scope-candidate-cap": {
+      "en": "Beyond the host or domain limit",
+      "ar": "تجاوز حد المضيفين أو النطاقات"
+    },
+    "scope-candidate-csp": {
+      "en": "Referenced in a Content-Security-Policy",
+      "ar": "مذكور في سياسة أمان المحتوى (CSP)"
+    },
+    "scope-candidate-depth": {
+      "en": "Beyond the depth limit",
+      "ar": "أبعد من حد العمق"
+    },
+    "scope-candidate-old-ip": {
+      "en": "Old address outside owned ranges (may have been reassigned); not probed",
+      "ar": "عنوان قديم خارج النطاقات المملوكة (ربما أعيد تخصيصه)؛ لم يُفحص"
+    },
+    "scope-candidate-ptr": {
+      "en": "Reverse DNS in an owned range points to a new domain",
+      "ar": "DNS العكسي في نطاق مملوك يشير إلى نطاق جديد"
+    },
+    "scope-candidate-redirect": {
+      "en": "HTTP redirect from an in-scope host",
+      "ar": "إعادة توجيه HTTP من مضيف ضمن النطاق"
+    },
+    "scope-candidate-san": {
+      "en": "Shares a certificate with in-scope names, no organisation match",
+      "ar": "يشارك شهادة مع أسماء ضمن النطاق دون تطابق المنظمة"
+    },
+    "scope-candidate-strict": {
+      "en": "New domain; strict mode requires confirmation",
+      "ar": "نطاق جديد؛ الوضع الصارم يتطلب التأكيد"
+    },
+    "scope-ns-under-apex": {
+      "en": "Accepted: its name servers are under a confirmed domain",
+      "ar": "مقبول: خوادم الأسماء تحت نطاق مؤكد"
+    },
+    "scope-owned-prefix": {
+      "en": "Address range held by the institution (RIPEstat)",
+      "ar": "نطاق عناوين مملوك للمؤسسة (RIPEstat)"
+    },
+    "scope-retired": {
+      "en": "Does not resolve: retired? please confirm decommissioned",
+      "ar": "لا يُحل اسمه: هل أُوقف؟ يرجى تأكيد الإيقاف"
+    },
+    "scope-same-org": {
+      "en": "Accepted: certificate organisation matches the institution",
+      "ar": "مقبول: منظمة الشهادة تطابق المؤسسة"
+    },
+    "scope-seed": {
+      "en": "Seed domain",
+      "ar": "نطاق البداية"
+    },
+    "scope-target": {
+      "en": "Listed in the targets file",
+      "ar": "مدرج في ملف الأهداف"
+    },
+    "scope-third-ca": {
+      "en": "Certificate authority allowed by CAA",
+      "ar": "جهة إصدار شهادات مسموح بها في CAA"
+    },
+    "scope-third-cdn": {
+      "en": "CDN / WAF / cloud edge",
+      "ar": "شبكة توصيل محتوى / جدار حماية / سحابة"
+    },
+    "scope-third-cname": {
+      "en": "CNAME target outside confirmed domains",
+      "ar": "هدف CNAME خارج النطاقات المؤكدة"
+    },
+    "scope-third-mx": {
+      "en": "Mail provider (MX)",
+      "ar": "مزوّد البريد (MX)"
+    },
+    "scope-third-ns": {
+      "en": "DNS provider (NS)",
+      "ar": "مزوّد DNS (NS)"
+    },
+    "scope-third-psl": {
+      "en": "Tenant on a shared platform (public suffix list)",
+      "ar": "مستأجر على منصة مشتركة (قائمة اللواحق العامة)"
+    },
+    "scope-third-shared-cert": {
+      "en": "Name on a multi-tenant certificate; not expanded",
+      "ar": "اسم على شهادة متعددة المستأجرين؛ لم يُتوسَّع فيه"
+    },
+    "scope-third-spf": {
+      "en": "Mail sender (SPF include)",
+      "ar": "مرسل بريد (SPF)"
+    },
+    "scope-under-apex": {
+      "en": "Under a confirmed domain",
+      "ar": "تحت نطاق مؤكد"
+    },
+    "scope-user-prefix": {
+      "en": "Address range supplied by the user",
+      "ar": "نطاق عناوين أدخله المستخدم"
+    },
+    "self-signed-certificate": {
+      "en": "Self-signed certificate",
+      "ar": "شهادة موقّعة ذاتياً"
+    },
+    "shared-key": {
+      "en": "Same public key on several endpoints",
+      "ar": "المفتاح العام نفسه على عدة نقاط"
+    },
+    "signature": {
+      "en": "Signature / certificate",
+      "ar": "التوقيع / الشهادة"
+    },
+    "third-party-terminated": {
+      "en": "TLS terminated by a third party",
+      "ar": "يُنهى TLS لدى طرف ثالث"
+    },
+    "tls13": {
+      "en": "TLS 1.3 available",
+      "ar": "TLS 1.3 متاح"
+    },
+    "unknown": {
+      "en": "Unknown",
+      "ar": "غير معروف"
+    },
+    "weak-cipher": {
+      "en": "Weak cipher (3DES, RC4, export, NULL)",
+      "ar": "تشفير ضعيف (3DES أو RC4 أو تصدير أو NULL)"
+    },
+    "weak-rsa-key": {
+      "en": "RSA key below 2048 bits",
+      "ar": "مفتاح RSA أقل من 2048 بت"
+    },
+    "weak-signature-hash": {
+      "en": "SHA-1 or MD5 signature",
+      "ar": "توقيع بخوارزمية SHA-1 أو MD5"
+    }
+  }
+}

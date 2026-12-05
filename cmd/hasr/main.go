@@ -30,7 +30,7 @@ var version = "dev"
 const usage = `hasr — cryptographic inventory (حصر)
 
 usage:
-  hasr scan <domain...> [flags]   discover, probe, classify; write JSON into --out
+  hasr scan <domain...> [flags]   discover, probe, classify; write the inventory, CBOM, workbook and report into --out
   hasr version
 
 scan flags:
@@ -68,6 +68,7 @@ func scan(args []string) error {
 	maxHosts := fs.Int("max-hosts", 5000, "most hosts to probe")
 	maxApexes := fs.Int("max-apexes", 50, "most registrable domains to accept")
 	out := fs.String("out", "hasr-report", "output directory")
+	previous := fs.String("previous", "", "earlier inventory.xlsx: its human-entered columns are carried into the new workbook")
 	ports := fs.String("ports", "443", "comma-separated TLS ports")
 	strict := fs.Bool("strict", false, "never auto-accept a new domain; list it as a candidate")
 	sweep := fs.Bool("sweep", false, "PTR + 443 sweep of owned address ranges (--cidr or found via --org)")
@@ -139,7 +140,7 @@ func scan(args []string) error {
 		inv.Limits.Budget = budget.String()
 	}
 	classify.Default().Classify(inv)
-	if err := output.WriteJSON(*out, inv); err != nil {
+	if err := output.WriteAllWith(*out, inv, output.Options{Previous: *previous}); err != nil {
 		return err
 	}
 	summary(inv, *out)
@@ -212,5 +213,5 @@ func summary(inv *model.Inventory, dir string) {
 		}
 		fmt.Fprintf(os.Stderr, "  source %-14s %s\n", s.Name, state)
 	}
-	fmt.Fprintf(os.Stderr, "wrote %s/inventory.json and %s/graph.json\n", dir, dir)
+	fmt.Fprintf(os.Stderr, "wrote inventory.json, graph.json, inventory.cbom.json, inventory.xlsx and report.html in %s\n", dir)
 }

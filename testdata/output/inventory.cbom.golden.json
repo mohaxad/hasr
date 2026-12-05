@@ -1,0 +1,330 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:8f1720b9-a626-5281-8c18-0355fd17ce23",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-05T20:47:45Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "hasr",
+          "version": "dev"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "hasr:rules-version",
+        "value": "2026-12-05"
+      },
+      {
+        "name": "hasr:scope",
+        "value": "external cryptographic exposure (partial inventory)"
+      },
+      {
+        "name": "hasr:seeds",
+        "value": "alshehri.dev"
+      }
+    ]
+  },
+  "components": [
+    {
+      "bom-ref": "alg:X25519MLKEM768",
+      "type": "cryptographic-asset",
+      "name": "X25519MLKEM768",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem"
+        }
+      }
+    },
+    {
+      "bom-ref": "alg:ECDSA-256",
+      "type": "cryptographic-asset",
+      "name": "ECDSA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature"
+        }
+      }
+    },
+    {
+      "bom-ref": "alg:ECDSA-SHA256",
+      "type": "cryptographic-asset",
+      "name": "ECDSA-SHA256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature"
+        }
+      }
+    },
+    {
+      "bom-ref": "cert:094f02835bde26a919248da6af4d8b80bca478e1a081d27b004a52d724abbe15",
+      "type": "cryptographic-asset",
+      "name": "alshehri.dev",
+      "properties": [
+        {
+          "name": "hasr:sha256",
+          "value": "094f02835bde26a919248da6af4d8b80bca478e1a081d27b004a52d724abbe15"
+        },
+        {
+          "name": "hasr:serial",
+          "value": "148636829f5613390e8189016c1dc41b"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "alshehri.dev",
+          "issuerName": "WE1",
+          "notValidBefore": "2026-11-14T19:54:06Z",
+          "notValidAfter": "2027-02-12T20:54:03Z",
+          "signatureAlgorithmRef": "alg:ECDSA-SHA256",
+          "subjectPublicKeyRef": "alg:ECDSA-256",
+          "certificateFormat": "X.509"
+        }
+      }
+    },
+    {
+      "bom-ref": "proto:endpoint:abaeab78dd78d2f8",
+      "type": "cryptographic-asset",
+      "name": "TLS alshehri.dev:443",
+      "properties": [
+        {
+          "name": "hasr:endpoint",
+          "value": "endpoint:abaeab78dd78d2f8"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_128_GCM_SHA256",
+              "algorithms": [
+                "alg:X25519MLKEM768"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "bom-ref": "proto:endpoint:c5d58f8d3731d539",
+      "type": "cryptographic-asset",
+      "name": "TLS house.alshehri.dev:443",
+      "properties": [
+        {
+          "name": "hasr:endpoint",
+          "value": "endpoint:c5d58f8d3731d539"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_128_GCM_SHA256",
+              "algorithms": [
+                "alg:X25519MLKEM768"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "services": [
+    {
+      "bom-ref": "endpoint:abaeab78dd78d2f8",
+      "name": "alshehri.dev:443",
+      "endpoints": [
+        "https://alshehri.dev:443"
+      ],
+      "properties": [
+        {
+          "name": "hasr:scope-state",
+          "value": "in-scope"
+        },
+        {
+          "name": "hasr:environment",
+          "value": "external"
+        },
+        {
+          "name": "hasr:observed",
+          "value": "2026-12-05T20:47:43Z"
+        },
+        {
+          "name": "hasr:discovered-via",
+          "value": "alshehri.dev → seed → alshehri.dev"
+        },
+        {
+          "name": "hasr:terminated-by",
+          "value": "cloudflare"
+        },
+        {
+          "name": "hasr:quantum-status",
+          "value": "pq-hybrid"
+        },
+        {
+          "name": "hasr:hndl",
+          "value": "protected"
+        },
+        {
+          "name": "hasr:nist-status",
+          "value": "approved"
+        },
+        {
+          "name": "hasr:priority",
+          "value": "P4"
+        },
+        {
+          "name": "hasr:priority-rule",
+          "value": "p4-default"
+        },
+        {
+          "name": "hasr:agility:automated-certificate",
+          "value": "true"
+        },
+        {
+          "name": "hasr:agility:hybrid-offered",
+          "value": "true"
+        },
+        {
+          "name": "hasr:agility:legacy-protocol-negotiated",
+          "value": "false"
+        },
+        {
+          "name": "hasr:agility:shared-key",
+          "value": "true"
+        },
+        {
+          "name": "hasr:agility:third-party-terminated",
+          "value": "true"
+        },
+        {
+          "name": "hasr:agility:tls13",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint:c5d58f8d3731d539",
+      "name": "house.alshehri.dev:443",
+      "endpoints": [
+        "https://house.alshehri.dev:443"
+      ],
+      "properties": [
+        {
+          "name": "hasr:scope-state",
+          "value": "in-scope"
+        },
+        {
+          "name": "hasr:environment",
+          "value": "external"
+        },
+        {
+          "name": "hasr:observed",
+          "value": "2026-12-05T20:47:44Z"
+        },
+        {
+          "name": "hasr:discovered-via",
+          "value": "alshehri.dev → passive → house.alshehri.dev"
+        },
+        {
+          "name": "hasr:terminated-by",
+          "value": "cloudflare"
+        },
+        {
+          "name": "hasr:quantum-status",
+          "value": "pq-hybrid"
+        },
+        {
+          "name": "hasr:hndl",
+          "value": "protected"
+        },
+        {
+          "name": "hasr:nist-status",
+          "value": "approved"
+        },
+        {
+          "name": "hasr:priority",
+          "value": "P4"
+        },
+        {
+          "name": "hasr:priority-rule",
+          "value": "p4-default"
+        },
+        {
+          "name": "hasr:agility:automated-certificate",
+          "value": "true"
+        },
+        {
+          "name": "hasr:agility:hybrid-offered",
+          "value": "true"
+        },
+        {
+          "name": "hasr:agility:legacy-protocol-negotiated",
+          "value": "false"
+        },
+        {
+          "name": "hasr:agility:shared-key",
+          "value": "true"
+        },
+        {
+          "name": "hasr:agility:third-party-terminated",
+          "value": "true"
+        },
+        {
+          "name": "hasr:agility:tls13",
+          "value": "true"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "cert:094f02835bde26a919248da6af4d8b80bca478e1a081d27b004a52d724abbe15",
+      "dependsOn": [
+        "alg:ECDSA-SHA256",
+        "alg:ECDSA-256"
+      ]
+    },
+    {
+      "ref": "endpoint:abaeab78dd78d2f8",
+      "dependsOn": [
+        "proto:endpoint:abaeab78dd78d2f8"
+      ]
+    },
+    {
+      "ref": "proto:endpoint:abaeab78dd78d2f8",
+      "dependsOn": [
+        "alg:X25519MLKEM768",
+        "cert:094f02835bde26a919248da6af4d8b80bca478e1a081d27b004a52d724abbe15"
+      ]
+    },
+    {
+      "ref": "endpoint:c5d58f8d3731d539",
+      "dependsOn": [
+        "proto:endpoint:c5d58f8d3731d539"
+      ]
+    },
+    {
+      "ref": "proto:endpoint:c5d58f8d3731d539",
+      "dependsOn": [
+        "alg:X25519MLKEM768",
+        "cert:094f02835bde26a919248da6af4d8b80bca478e1a081d27b004a52d724abbe15"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="hasr {{.Inv.ToolVersion}}">
+<title>{{.Title}}</title>
+<style>
+:root{--ink:#1c2733;--mute:#5b6b7b;--rule:#d5dce3;--soft:#f3f5f8;--navy:#1f3a5f;--amber:#8a5a00;--amberbg:#fbf1dc;--teal:#0f5f5a;--tealbg:#e3f1ef;--slate:#475569;--slatebg:#e9edf2}
+*{box-sizing:border-box}
+html{font-size:15px}
+body{margin:0;color:var(--ink);background:#fff;font-family:"Segoe UI",system-ui,-apple-system,"Geeza Pro","Noto Naskh Arabic",Tahoma,Arial,sans-serif;line-height:1.55}
+body[data-lang=en] .ar,body[data-lang=ar] .en{display:none}
+.wrap{max-width:1100px;margin:0 auto;padding:0 28px 60px}
+.bar{background:var(--navy);color:#fff}
+.bar .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:10px;padding-bottom:10px;gap:16px}
+.bar b{letter-spacing:.02em}
+.bar nav a{color:#cfd9e6;text-decoration:none;margin-inline-end:14px;font-size:.82rem}
+.bar nav a:hover{color:#fff}
+button.lang{background:transparent;color:#fff;border:1px solid #8ea3bd;border-radius:3px;padding:4px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+button.lang:hover{background:#2b4c78}
+.cover{padding:44px 0 26px;border-bottom:3px solid var(--navy)}
+.cover .kicker{color:var(--mute);font-size:.85rem;text-transform:uppercase;letter-spacing:.08em}
+body[data-lang=ar] .cover .kicker{letter-spacing:0;text-transform:none}
+h1{font-size:2rem;line-height:1.25;margin:.2em 0 .3em;color:var(--navy);font-weight:600}
+.meta{display:flex;flex-wrap:wrap;gap:6px 28px;color:var(--mute);font-size:.88rem;margin-top:10px}
+.meta b{color:var(--ink);font-weight:600}
+h2{font-size:1.28rem;color:var(--navy);margin:2.4em 0 .5em;padding-bottom:6px;border-bottom:1px solid var(--rule);font-weight:600}
+h2 .n{color:var(--mute);font-weight:400;margin-inline-end:8px}
+h3{font-size:1rem;margin:1.4em 0 .4em;color:var(--ink)}
+p{margin:.5em 0}
+.scope{border:1px solid var(--rule);border-inline-start:5px solid var(--amber);background:var(--amberbg);padding:14px 18px;margin:22px 0;border-radius:2px}
+.scope p{margin:.25em 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.cols>div{border:1px solid var(--rule);padding:6px 18px 14px;border-radius:2px}
+.cols h3{margin-top:.9em}
+ul.plain{margin:.3em 0;padding-inline-start:1.2em}
+ul.plain li{margin:.35em 0}
+table{border-collapse:collapse;width:100%;font-size:.85rem;margin:.6em 0}
+th,td{border:1px solid var(--rule);padding:6px 9px;text-align:start;vertical-align:top}
+th{background:var(--soft);font-weight:600;color:#2a3a4c}
+tbody tr:nth-child(even){background:#fafbfc}
+td.num,th.num{text-align:end;font-variant-numeric:tabular-nums}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;text-align:left}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;overflow-wrap:anywhere}
+div.ltr{display:block}
+td.nw{white-space:nowrap}
+.pill{display:inline-block;padding:1px 8px;border-radius:10px;font-size:.78rem;background:var(--slatebg);color:var(--slate);white-space:normal}
+.pill.quantum-vulnerable,.pill.exposed,.pill.P1,.pill.P2{background:var(--amberbg);color:var(--amber)}
+.pill.pq-hybrid,.pill.post-quantum,.pill.protected,.pill.pre-standard-hybrid,.pill.not-quantum-vulnerable{background:var(--tealbg);color:var(--teal)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.bars td{border:0;padding:3px 8px 3px 0}
+.bars .bar-c{width:45%}
+.bars .fill{height:9px;background:var(--navy);opacity:.75;border-radius:1px}
+.muted{color:var(--mute)}
+.small{font-size:.82rem}
+.note{color:var(--mute);font-size:.85rem;margin-top:.4em}
+.tree,.tree ul{list-style:none;margin:0;padding-inline-start:20px}
+.tree{padding-inline-start:0}
+.tree li{margin:2px 0}
+.tree details>summary{cursor:pointer;padding:3px 0}
+.tree .leaf{padding:3px 0 3px 15px;padding-inline-start:15px;padding-inline-end:0}
+.tree .via{color:var(--mute);font-size:.8rem;margin-inline-start:6px}
+.tree .also{color:var(--mute);font-size:.78rem;margin-inline-start:20px}
+.tree ul{border-inline-start:1px solid var(--rule);margin-inline-start:7px}
+.badge{font-size:.72rem;border:1px solid var(--rule);border-radius:3px;padding:0 5px;color:var(--slate);margin-inline-start:6px}
+.badge.candidate{border-color:#d9b46a;color:var(--amber)}
+.badge.third-party{border-color:#9aa9ba}
+.badge.in-scope{border-color:#7fb3ae;color:var(--teal)}
+footer{margin-top:50px;border-top:1px solid var(--rule);padding-top:12px;color:var(--mute);font-size:.8rem}
+body[data-lang=ar]{font-size:16px}
+@media (max-width:760px){.cols,.grid3{grid-template-columns:1fr}}
+@media print{
+ @page{size:A4;margin:14mm}
+ html{font-size:11.5px}
+ .bar{display:none}
+ .wrap{max-width:none;padding:0}
+ .cover{padding-top:0;page-break-after:always}
+ h2{page-break-after:avoid}
+ table,tr,.scope,.cols>div{page-break-inside:avoid}
+ thead{display:table-header-group}
+ tbody tr:nth-child(even){background:none}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body data-lang="en">
+<div class="bar"><div class="wrap">
+ <div><b>Hasr · حصر</b></div>
+ <nav>
+  <a href="#coverage">{{t "Coverage" "التغطية"}}</a><a href="#summary">{{t "Summary" "الملخص"}}</a><a href="#endpoints">{{t "Endpoints" "النقاط"}}</a><a href="#tree">{{t "Discovery" "الاكتشاف"}}</a><a href="#sama">{{t "SAMA mapping" "ربط تعميم ساما"}}</a><a href="#method">{{t "Method" "المنهجية"}}</a>
+ </nav>
+ <button class="lang" id="tog" type="button">العربية</button>
+</div></div>
+
+<main class="wrap">
+<section class="cover" id="coverage">
+ <div class="kicker">{{t "Cryptographic inventory · Circular 482021280" "جرد التشفير · التعميم 482021280"}}</div>
+ <h1>{{t "External cryptographic exposure (partial inventory)" "التعرض التشفيري الخارجي (جرد جزئي)"}}</h1>
+ <div class="meta">
+  <span><b>{{t "Seeds" "نقاط البداية"}}</b> <span class="ltr mono">{{joinS .Inv.Seeds ", "}}</span></span>
+  <span><b>{{t "Run finished" "انتهى الفحص"}}</b> <span class="ltr">{{.Generated}}</span></span>
+  <span><b>{{t "Rules version" "إصدار القواعد"}}</b> <span class="ltr">{{.Inv.RulesVersion}}</span></span>
+  <span><b>hasr</b> <span class="ltr">{{.Inv.ToolVersion}}</span></span>
+ </div>
+
+ <div class="scope">
+  <p><strong>{{t "This is a partial inventory." "هذا جرد جزئي."}}</strong>
+  {{t "It lists what an outside observer can see of the institution's internet-facing TLS endpoints. It is not a complete cryptographic inventory, carries no score, and is not a pass or fail result. A short list here says nothing about systems this run could not see."
+      "يعرض ما يمكن لمراقب خارجي رؤيته من نقاط TLS المكشوفة على الإنترنت للمؤسسة. وهو ليس جرداً تشفيرياً كاملاً، ولا يتضمن درجة، وليس نتيجة نجاح أو رسوب. قلّة العناصر هنا لا تعني شيئاً عن الأنظمة التي لم يستطع هذا الفحص رؤيتها."}}</p>
+ </div>
+
+ <div class="cols">
+  <div>
+   <h3>{{t "What was examined" "ما الذي فُحص"}}</h3>
+   <ul class="plain">
+    <li>{{t "Domains and names found from the seeds, in this run's scope:" "النطاقات والأسماء التي وُجدت انطلاقاً من نقاط البداية ضمن نطاق هذا الفحص:"}} <b>{{.NEndpoints}}</b> {{t "endpoint(s) probed, " "نقطة فُحصت، "}}<b>{{.NAnswered}}</b> {{t "answered TLS." "استجابت لـ TLS."}}</li>
+    <li>{{t "TLS handshake on port(s)" "مصافحة TLS على المنفذ"}} <span class="ltr">{{range $i, $p := .Inv.Limits.Ports}}{{if $i}}, {{end}}{{$p}}{{end}}</span>: {{t "protocol version, cipher suite, negotiated key-exchange group, certificate chain." "إصدار البروتوكول وحزمة التشفير ومجموعة تبادل المفاتيح المتفاوض عليها وسلسلة الشهادات."}}</li>
+    <li>{{t "Whether each server accepts a post-quantum hybrid group, by one extra handshake." "قبول كل خادم لمجموعة هجينة مقاومة للحوسبة الكمية، بمصافحة إضافية واحدة."}}</li>
+    <li>{{t "Discovery from public records: certificate transparency, passive DNS and DNS lookups. Sources that answered are in section 9." "الاكتشاف من السجلات العامة: شفافية الشهادات وDNS السلبي واستعلامات DNS. المصادر التي أجابت في القسم 9."}}</li>
+    <li>{{t "Depth limit" "حد العمق"}} <b>{{.Inv.Limits.Depth}}</b>, {{t "host limit" "حد المضيفين"}} <b>{{.Inv.Limits.MaxHosts}}</b>{{if .Inv.Limits.Budget}}, {{t "time budget" "الميزانية الزمنية"}} <span class="ltr">{{.Inv.Limits.Budget}}</span>{{end}}.</li>
+   </ul>
+  </div>
+  <div>
+   <h3>{{t "What was NOT examined" "ما الذي لم يُفحص"}}</h3>
+   <ul class="plain">
+    {{range .Gaps}}<li>{{t .EN .AR}}</li>
+    {{end}}
+   </ul>
+  </div>
+ </div>
+ <p class="note">{{t "Classification follows NIST (FIPS 203/204/205, IR 8547). NIST dates do not bind Saudi institutions; the national reference is the NCA National Cryptographic Standards, whose revision was not final when these rules were written. Nothing here is endorsed by or submitted to SAMA." "يعتمد التصنيف على معايير NIST (FIPS 203/204/205 وIR 8547). تواريخ NIST لا تلزم المؤسسات السعودية؛ والمرجع الوطني هو المعايير الوطنية للتشفير الصادرة عن الهيئة الوطنية للأمن السيبراني، ولم تكن نسختها المحدّثة نهائية عند كتابة هذه القواعد. لا يعني هذا التقرير أي اعتماد من ساما ولم يُرسل إليها."}}</p>
+</section>
+
+<section id="summary">
+ <h2><span class="n">2</span>{{t "Summary" "الملخص"}}</h2>
+ <p class="muted small">{{t "Counts of endpoints, not a score. Quantum status and exposure refer to the key exchange each server negotiated." "أعداد النقاط وليست درجة. تشير الحالة الكمية والتعرض إلى تبادل المفاتيح الذي تفاوض عليه كل خادم."}}</p>
+ <div class="grid3">
+  <div>
+   <h3>{{t "By quantum status" "حسب الحالة الكمية"}}</h3>
+   <table class="bars"><tbody>
+   {{range .ByQuantum}}<tr><td>{{if eq .Code "no-answer"}}<span class="pill">{{lab .Label}}</span>{{else}}<span class="pill {{.Code}}">{{lab .Label}}</span>{{end}}</td><td class="bar-c"><div class="fill" style="width:{{pct .N $.NEndpoints}}%"></div></td><td class="num"><b>{{.N}}</b></td></tr>
+   {{else}}<tr><td class="muted">{{t "No endpoints." "لا توجد نقاط."}}</td></tr>{{end}}
+   </tbody></table>
+  </div>
+  <div>
+   <h3>{{t "By harvest-now-decrypt-later exposure" "حسب التعرض لهجوم الحصاد ثم الفك لاحقاً"}}</h3>
+   <table class="bars"><tbody>
+   {{range .ByHNDL}}<tr><td><span class="pill {{.Code}}">{{lab .Label}}</span></td><td class="bar-c"><div class="fill" style="width:{{pct .N $.NEndpoints}}%"></div></td><td class="num"><b>{{.N}}</b></td></tr>
+   {{else}}<tr><td class="muted">{{t "No answered endpoints." "لا توجد نقاط مستجيبة."}}</td></tr>{{end}}
+   </tbody></table>
+  </div>
+  <div>
+   <h3>{{t "By provisional migration priority" "حسب أولوية الانتقال المبدئية"}}</h3>
+   <table class="bars"><tbody>
+   {{range .ByPriority}}<tr><td><span class="pill {{.Code}}">{{.Code}}</span></td><td class="bar-c"><div class="fill" style="width:{{pct .N $.NEndpoints}}%"></div></td><td class="num"><b>{{.N}}</b></td></tr>
+   {{else}}<tr><td class="muted">{{t "None." "لا شيء."}}</td></tr>{{end}}
+   </tbody></table>
+   <p class="note">{{t "From a published rule table (section 9). Sensitivity is not known to the scanner: your team enters it in the workbook." "من جدول قواعد منشور (القسم 9). الماسح لا يعرف الحساسية: يُدخلها فريقكم في ملف Excel."}}</p>
+  </div>
+ </div>
+</section>
+
+<section id="endpoints">
+ <h2><span class="n">3</span>{{t "Endpoints" "نقاط النهاية"}}</h2>
+ <table>
+  <thead><tr>
+   <th>{{t "Endpoint" "النقطة"}}</th><th>TLS</th><th>{{t "Key exchange" "تبادل المفاتيح"}}</th><th>{{t "Hybrid accepted" "قبول الهجين"}}</th><th>{{t "Certificate key" "مفتاح الشهادة"}}</th><th>{{t "Quantum status" "الحالة الكمية"}}</th><th>HNDL</th><th>{{t "Priority" "الأولوية"}}</th><th>{{t "Third party" "الطرف الثالث"}}</th>
+  </tr></thead>
+  <tbody>
+  {{range .Endpoints}}<tr>
+   <td><span class="ltr mono">{{.E.Location}}</span>{{if .E.IP}}<div class="small muted ltr">{{.E.IP}}</div>{{end}}</td>
+   {{if .E.TLS}}
+   <td><span class="ltr">{{.TLS}}</span>{{range .Weak}}<div class="small"><span class="pill P2">{{L .}}</span></div>{{end}}</td>
+   <td class="nw"><span class="ltr mono">{{.Group}}</span></td>
+   <td>{{if eq .Hybrid "yes"}}{{t "yes" "نعم"}}{{else if eq .Hybrid "no"}}{{t "no" "لا"}}{{else}}<span class="muted">—</span>{{end}}</td>
+   <td>{{if .Key}}<span class="ltr">{{.Key}}</span><div class="small muted">{{t "until" "حتى"}} <span class="ltr">{{.Expires}}</span></div>{{end}}</td>
+   <td>{{if .QS}}<span class="pill {{.QS}}">{{L .QS}}</span>{{end}}</td>
+   <td>{{if .HNDL}}<span class="pill {{.HNDL}}">{{L .HNDL}}</span>{{end}}</td>
+   <td>{{if .Priority}}<span class="pill {{.Priority}}">{{.Priority}}</span>{{end}}</td>
+   <td>{{if .E.TerminatedBy}}{{.E.TerminatedBy}}{{end}}</td>
+   {{else}}
+   <td colspan="8" class="muted">{{t "No TLS answer" "لا استجابة TLS"}}{{if .E.Error}}: <span class="ltr small">{{.E.Error}}</span>{{end}}. {{t "Unreachable does not mean absent." "عدم الوصول لا يعني الغياب."}}</td>
+   {{end}}
+  </tr>
+  {{else}}<tr><td colspan="9" class="muted">{{t "No endpoints were probed." "لم تُفحص أي نقطة."}}</td></tr>{{end}}
+  </tbody>
+ </table>
+</section>
+
+<section id="certs">
+ <h2><span class="n">4</span>{{t "Certificates expiring" "شهادات قاربت على الانتهاء"}}</h2>
+ <p class="muted small">{{t "Leaf certificates that expire within" "الشهادات الطرفية التي تنتهي خلال"}} {{.ExpiryWindow}} {{t "days of the run, or have already expired." "يوماً من تاريخ الفحص أو انتهت بالفعل."}} {{t "Total certificates seen:" "إجمالي الشهادات المرصودة:"}} <b>{{.NCerts}}</b>.</p>
+ {{if .Expiring}}
+ <table><thead><tr><th>{{t "Subject" "الموضوع"}}</th><th>{{t "Issuer" "الجهة المصدرة"}}</th><th>{{t "Key" "المفتاح"}}</th><th>{{t "Valid until" "صالحة حتى"}}</th><th class="num">{{t "Days left" "الأيام المتبقية"}}</th><th>{{t "Endpoints" "النقاط"}}</th></tr></thead><tbody>
+ {{range .Expiring}}<tr><td><span class="ltr mono">{{.Name}}</span></td><td>{{.Issuer}}</td><td><span class="ltr">{{.Key}}</span></td><td><span class="ltr">{{.NotAfter}}</span></td><td class="num">{{if lt .Days 0}}{{t "expired" "منتهية"}} ({{abs .Days}}){{else}}{{.Days}}{{end}}</td><td><span class="ltr mono small">{{joinS .Endpoints ", "}}</span></td></tr>{{end}}
+ </tbody></table>
+ {{else}}<p>{{t "No certificate seen in this run expires within the window." "لا توجد شهادة مرصودة في هذا الفحص تنتهي ضمن المدة."}}</p>{{end}}
+</section>
+
+<section id="tree">
+ <h2><span class="n">5</span>{{t "Discovery tree: how each name was found" "شجرة الاكتشاف: كيف وُجد كل اسم"}}</h2>
+ <p class="muted small">{{t "Each entry shows the route that first led to it (“found via”). Other routes to the same name are listed as “also seen via”. Names were accepted into scope only on the evidence shown; everything else is a candidate or a third party." "يظهر لكل عنصر المسار الذي قاد إليه أولاً («وُجد عبر»). وتُدرج المسارات الأخرى إلى الاسم نفسه تحت «شوهد أيضاً عبر». لم تُقبل الأسماء ضمن النطاق إلا بالدليل المعروض؛ وما عداها مرشح أو طرف ثالث."}}
+ {{.TreeNodes}} {{t "nodes," "عقدة،"}} {{.TreeEdges}} {{t "links." "رابطاً."}}</p>
+ <ul class="tree">
+ {{range .Tree}}{{template "node" .}}{{end}}
+ </ul>
+</section>
+
+<section id="candidates">
+ <h2><span class="n">6</span>{{t "Candidates to confirm" "مرشحون للتأكيد"}}</h2>
+ <p class="muted small">{{t "Found with evidence but never probed. Confirm in the workbook (Candidates sheet) to include them in the next run." "وُجدوا مع الدليل ولم يُفحصوا. أكّدوا في ملف Excel (ورقة المرشحين) لإدراجهم في الفحص التالي."}}</p>
+ {{if .Candidates}}
+ <table><thead><tr><th>{{t "Name" "الاسم"}}</th><th>{{t "Type" "النوع"}}</th><th>{{t "Why a candidate" "سبب الترشيح"}}</th><th>{{t "Evidence" "الدليل"}}</th></tr></thead><tbody>
+ {{range .Candidates}}<tr><td><span class="ltr mono">{{.Name}}</span></td><td>{{.Type}}</td><td>{{L .Reason}}</td><td class="small"><span class="ltr">{{via .ID}}</span></td></tr>{{end}}
+ </tbody></table>
+ {{else}}<p>{{t "None in this run." "لا يوجد في هذا الفحص."}}</p>{{end}}
+</section>
+
+<section id="third">
+ <h2><span class="n">7</span>{{t "Third parties" "الأطراف الثالثة"}}</h2>
+ <p class="muted small">{{t "Recorded as dependencies. Never probed or expanded; their configuration is not the institution's finding." "مسجلة كاعتماديات. لم تُفحص ولم يُتوسَّع فيها؛ وإعداداتها ليست ملاحظة على المؤسسة."}}</p>
+ {{if .Third}}
+ <table><thead><tr><th>{{t "Name" "الاسم"}}</th><th>{{t "Kind" "النوع"}}</th><th>{{t "Provider" "المزوّد"}}</th><th>{{t "Why a third party" "السبب"}}</th></tr></thead><tbody>
+ {{range .Third}}<tr><td><span class="ltr mono">{{.Name}}</span></td><td>{{.ProviderKind}}</td><td>{{.Provider}}</td><td>{{L .Reason}}</td></tr>{{end}}
+ </tbody></table>
+ {{else}}<p>{{t "None in this run." "لا يوجد في هذا الفحص."}}</p>{{end}}
+</section>
+
+<section id="sama">
+ <h2><span class="n">8</span>{{t "Mapping to the circular's wording" "الربط بنص التعميم"}}</h2>
+ <p class="muted small">{{t "Our reading of the translated circular (No. 482021280); the Arabic original governs and an examiner may expect something else. The circular names no algorithm, field list or file format." "قراءتنا للتعميم المترجم (رقم 482021280)؛ والنص العربي هو المرجع وقد يتوقع الفاحص شيئاً مختلفاً. لا يحدد التعميم خوارزمية ولا قائمة حقول ولا صيغة ملف."}}</p>
+ <table><thead><tr><th>{{t "Circular wording" "نص التعميم"}}</th><th>{{t "What this tool fills" "ما تملؤه الأداة"}}</th><th>{{t "What only people can fill" "ما لا يملؤه إلا البشر"}}</th><th>{{t "Where it appears" "موضعه"}}</th></tr></thead><tbody>
+ {{range sama}}<tr><td>{{t .ReqEN .ReqAR}}</td><td>{{t .ToolEN .ToolAR}}</td><td>{{t .HumanEN .HumanAR}}</td><td>{{t .WhereEN .WhereAR}}</td></tr>{{end}}
+ </tbody></table>
+</section>
+
+<section id="method">
+ <h2><span class="n">9</span>{{t "Method, sources and rules" "المنهجية والمصادر والقواعد"}}</h2>
+ <ol class="plain">
+  <li>{{t "Start from the seed domains. Collect names from public records and DNS, up to the depth and host limits above." "الانطلاق من النطاقات الأولية، وجمع الأسماء من السجلات العامة وDNS ضمن حدّي العمق والمضيفين أعلاه."}}</li>
+  <li>{{t "Decide scope for each name with the stated evidence: in scope (probed), candidate (shown, not probed) or third party (recorded only)." "تحديد النطاق لكل اسم بالدليل المذكور: ضمن النطاق (يُفحص)، مرشح (يُعرض ولا يُفحص)، أو طرف ثالث (يُسجَّل فقط)."}}</li>
+  <li>{{t "Make one TLS handshake per in-scope address, then one more offering only the hybrid group where needed. Nothing is sent beyond the handshake and, where used, one HTTP request." "إجراء مصافحة TLS واحدة لكل عنوان ضمن النطاق، ثم أخرى تعرض المجموعة الهجينة فقط عند الحاجة. لا يُرسل شيء غير المصافحة وطلب HTTP واحد عند الاستخدام."}}</li>
+  <li>{{t "Classify with the versioned rule file below; every rule cites a source and a date." "التصنيف بملف القواعد المرقّم أدناه؛ وكل قاعدة تذكر مصدراً وتاريخاً."}}</li>
+ </ol>
+ <h3>{{t "Sources queried in this run" "المصادر المستعلَم عنها في هذا الفحص"}}</h3>
+ <table><thead><tr><th>{{t "Source" "المصدر"}}</th><th>{{t "Kind" "النوع"}}</th><th class="num">{{t "Answered / queries" "أجاب / استعلامات"}}</th><th class="num">{{t "Results" "نتائج"}}</th><th>{{t "Status" "الحالة"}}</th></tr></thead><tbody>
+ {{range .Sources}}{{$s := srcst .}}<tr><td><span class="ltr">{{.Name}}</span></td><td>{{.Kind}}</td><td class="num"><span class="ltr">{{.Answered}} / {{.Queries}}</span></td><td class="num">{{.Results}}</td><td>{{lab $s}}</td></tr>{{end}}
+ </tbody></table>
+ <h3>{{t "Rules" "القواعد"}}</h3>
+ <p>{{t "Rules version" "إصدار القواعد"}} <b class="ltr">{{.Inv.RulesVersion}}</b>. {{t "Not a regulatory source: thresholds under “hasr-practice” are maintainers' practice." "ليست مصدراً تنظيمياً: العتبات المنسوبة إلى «hasr-practice» هي ممارسة المطورين."}}</p>
+ <ul class="plain small">
+ {{range .RuleSources}}<li>{{.Title}} <span class="ltr muted">({{.Date}}) {{.URL}}</span></li>{{end}}
+ </ul>
+ <h3>{{t "Run" "التشغيل"}}</h3>
+ <p class="small">{{t "Started" "بدأ"}} <span class="ltr">{{date .Inv.Started}} {{.Inv.Started.UTC.Format "15:04"}} UTC</span> · {{t "finished" "انتهى"}} <span class="ltr">{{.Generated}}</span> · hasr <span class="ltr">{{.Inv.ToolVersion}}</span></p>
+</section>
+
+<footer>
+ {{t "Generated by hasr, open source (Apache-2.0). Self-contained file: no external requests. Use the browser's print function to save as PDF." "أُنشئ بواسطة hasr، مفتوح المصدر (Apache-2.0). ملف مستقل: لا طلبات خارجية. استخدموا الطباعة في المتصفح للحفظ بصيغة PDF."}}
+</footer>
+</main>
+
+<script>
+(function(){
+ var b=document.body,h=document.documentElement,btn=document.getElementById('tog');
+ function set(l){h.lang=l;h.dir=l==='ar'?'rtl':'ltr';b.setAttribute('data-lang',l);btn.textContent=l==='ar'?'English':'العربية';try{localStorage.setItem('hasr-lang',l)}catch(e){}}
+ var l='en';try{l=localStorage.getItem('hasr-lang')||'en'}catch(e){}
+ if(location.hash==='#ar'||location.hash==='#en'){l=location.hash.slice(1)}
+ set(l);
+ btn.addEventListener('click',function(){set(b.getAttribute('data-lang')==='ar'?'en':'ar')});
+ window.addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){d.open=true})});
+})();
+</script>
+</body>
+</html>
+{{define "node"}}<li>
+{{- if .Children}}<details{{if .Open}} open{{end}}><summary>{{template "nodehead" .}}</summary>
+<ul>{{range .Children}}{{template "node" .}}{{end}}</ul></details>
+{{- else}}<div class="leaf">{{template "nodehead" .}}</div>{{end}}
+</li>{{end}}
+{{define "nodehead"}}<span class="ltr mono">{{.Node.Name}}</span><span class="badge {{.Node.State}}">{{.Node.State}}</span>{{if .Node.Provider}}<span class="badge">{{.Node.Provider}}</span>{{end}}{{if and .Node.Resolves (not (deref .Node.Resolves))}}<span class="badge">{{t "does not resolve" "لا يُحل"}}</span>{{end}}
+{{- if .Via}}<span class="via">{{t "found via" "وُجد عبر"}} <span class="ltr">{{.Parent}} → {{.Via}}{{if .Source}} ({{.Source}}){{end}}{{if .Evidence}}: {{.Evidence}}{{end}}</span></span>{{else}}<span class="via">{{t "starting point" "نقطة بداية"}}</span>{{end}}
+{{- range .Also}}<div class="also">{{t "also seen via" "شوهد أيضاً عبر"}} <span class="ltr">{{.}}</span></div>{{end}}{{end}}

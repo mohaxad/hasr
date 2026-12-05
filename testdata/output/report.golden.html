@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="hasr dev">
+<title>External cryptographic exposure (partial inventory)</title>
+<style>
+:root{--ink:#1c2733;--mute:#5b6b7b;--rule:#d5dce3;--soft:#f3f5f8;--navy:#1f3a5f;--amber:#8a5a00;--amberbg:#fbf1dc;--teal:#0f5f5a;--tealbg:#e3f1ef;--slate:#475569;--slatebg:#e9edf2}
+*{box-sizing:border-box}
+html{font-size:15px}
+body{margin:0;color:var(--ink);background:#fff;font-family:"Segoe UI",system-ui,-apple-system,"Geeza Pro","Noto Naskh Arabic",Tahoma,Arial,sans-serif;line-height:1.55}
+body[data-lang=en] .ar,body[data-lang=ar] .en{display:none}
+.wrap{max-width:1100px;margin:0 auto;padding:0 28px 60px}
+.bar{background:var(--navy);color:#fff}
+.bar .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:10px;padding-bottom:10px;gap:16px}
+.bar b{letter-spacing:.02em}
+.bar nav a{color:#cfd9e6;text-decoration:none;margin-inline-end:14px;font-size:.82rem}
+.bar nav a:hover{color:#fff}
+button.lang{background:transparent;color:#fff;border:1px solid #8ea3bd;border-radius:3px;padding:4px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+button.lang:hover{background:#2b4c78}
+.cover{padding:44px 0 26px;border-bottom:3px solid var(--navy)}
+.cover .kicker{color:var(--mute);font-size:.85rem;text-transform:uppercase;letter-spacing:.08em}
+body[data-lang=ar] .cover .kicker{letter-spacing:0;text-transform:none}
+h1{font-size:2rem;line-height:1.25;margin:.2em 0 .3em;color:var(--navy);font-weight:600}
+.meta{display:flex;flex-wrap:wrap;gap:6px 28px;color:var(--mute);font-size:.88rem;margin-top:10px}
+.meta b{color:var(--ink);font-weight:600}
+h2{font-size:1.28rem;color:var(--navy);margin:2.4em 0 .5em;padding-bottom:6px;border-bottom:1px solid var(--rule);font-weight:600}
+h2 .n{color:var(--mute);font-weight:400;margin-inline-end:8px}
+h3{font-size:1rem;margin:1.4em 0 .4em;color:var(--ink)}
+p{margin:.5em 0}
+.scope{border:1px solid var(--rule);border-inline-start:5px solid var(--amber);background:var(--amberbg);padding:14px 18px;margin:22px 0;border-radius:2px}
+.scope p{margin:.25em 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.cols>div{border:1px solid var(--rule);padding:6px 18px 14px;border-radius:2px}
+.cols h3{margin-top:.9em}
+ul.plain{margin:.3em 0;padding-inline-start:1.2em}
+ul.plain li{margin:.35em 0}
+table{border-collapse:collapse;width:100%;font-size:.85rem;margin:.6em 0}
+th,td{border:1px solid var(--rule);padding:6px 9px;text-align:start;vertical-align:top}
+th{background:var(--soft);font-weight:600;color:#2a3a4c}
+tbody tr:nth-child(even){background:#fafbfc}
+td.num,th.num{text-align:end;font-variant-numeric:tabular-nums}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;text-align:left}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;overflow-wrap:anywhere}
+div.ltr{display:block}
+td.nw{white-space:nowrap}
+.pill{display:inline-block;padding:1px 8px;border-radius:10px;font-size:.78rem;background:var(--slatebg);color:var(--slate);white-space:normal}
+.pill.quantum-vulnerable,.pill.exposed,.pill.P1,.pill.P2{background:var(--amberbg);color:var(--amber)}
+.pill.pq-hybrid,.pill.post-quantum,.pill.protected,.pill.pre-standard-hybrid,.pill.not-quantum-vulnerable{background:var(--tealbg);color:var(--teal)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.bars td{border:0;padding:3px 8px 3px 0}
+.bars .bar-c{width:45%}
+.bars .fill{height:9px;background:var(--navy);opacity:.75;border-radius:1px}
+.muted{color:var(--mute)}
+.small{font-size:.82rem}
+.note{color:var(--mute);font-size:.85rem;margin-top:.4em}
+.tree,.tree ul{list-style:none;margin:0;padding-inline-start:20px}
+.tree{padding-inline-start:0}
+.tree li{margin:2px 0}
+.tree details>summary{cursor:pointer;padding:3px 0}
+.tree .leaf{padding:3px 0 3px 15px;padding-inline-start:15px;padding-inline-end:0}
+.tree .via{color:var(--mute);font-size:.8rem;margin-inline-start:6px}
+.tree .also{color:var(--mute);font-size:.78rem;margin-inline-start:20px}
+.tree ul{border-inline-start:1px solid var(--rule);margin-inline-start:7px}
+.badge{font-size:.72rem;border:1px solid var(--rule);border-radius:3px;padding:0 5px;color:var(--slate);margin-inline-start:6px}
+.badge.candidate{border-color:#d9b46a;color:var(--amber)}
+.badge.third-party{border-color:#9aa9ba}
+.badge.in-scope{border-color:#7fb3ae;color:var(--teal)}
+footer{margin-top:50px;border-top:1px solid var(--rule);padding-top:12px;color:var(--mute);font-size:.8rem}
+body[data-lang=ar]{font-size:16px}
+@media (max-width:760px){.cols,.grid3{grid-template-columns:1fr}}
+@media print{
+ @page{size:A4;margin:14mm}
+ html{font-size:11.5px}
+ .bar{display:none}
+ .wrap{max-width:none;padding:0}
+ .cover{padding-top:0;page-break-after:always}
+ h2{page-break-after:avoid}
+ table,tr,.scope,.cols>div{page-break-inside:avoid}
+ thead{display:table-header-group}
+ tbody tr:nth-child(even){background:none}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body data-lang="en">
+<div class="bar"><div class="wrap">
+ <div><b>Hasr · حصر</b></div>
+ <nav>
+  <a href="#coverage"><span class="en" lang="en">Coverage</span><span class="ar" lang="ar">التغطية</span></a><a href="#summary"><span class="en" lang="en">Summary</span><span class="ar" lang="ar">الملخص</span></a><a href="#endpoints"><span class="en" lang="en">Endpoints</span><span class="ar" lang="ar">النقاط</span></a><a href="#tree"><span class="en" lang="en">Discovery</span><span class="ar" lang="ar">الاكتشاف</span></a><a href="#sama"><span class="en" lang="en">SAMA mapping</span><span class="ar" lang="ar">ربط تعميم ساما</span></a><a href="#method"><span class="en" lang="en">Method</span><span class="ar" lang="ar">المنهجية</span></a>
+ </nav>
+ <button class="lang" id="tog" type="button">العربية</button>
+</div></div>
+
+<main class="wrap">
+<section class="cover" id="coverage">
+ <div class="kicker"><span class="en" lang="en">Cryptographic inventory · Circular 482021280</span><span class="ar" lang="ar">جرد التشفير · التعميم 482021280</span></div>
+ <h1><span class="en" lang="en">External cryptographic exposure (partial inventory)</span><span class="ar" lang="ar">التعرض التشفيري الخارجي (جرد جزئي)</span></h1>
+ <div class="meta">
+  <span><b><span class="en" lang="en">Seeds</span><span class="ar" lang="ar">نقاط البداية</span></b> <span class="ltr mono">alshehri.dev</span></span>
+  <span><b><span class="en" lang="en">Run finished</span><span class="ar" lang="ar">انتهى الفحص</span></b> <span class="ltr">2026-12-05 20:47 UTC</span></span>
+  <span><b><span class="en" lang="en">Rules version</span><span class="ar" lang="ar">إصدار القواعد</span></b> <span class="ltr">2026-12-05</span></span>
+  <span><b>hasr</b> <span class="ltr">dev</span></span>
+ </div>
+
+ <div class="scope">
+  <p><strong><span class="en" lang="en">This is a partial inventory.</span><span class="ar" lang="ar">هذا جرد جزئي.</span></strong>
+  <span class="en" lang="en">It lists what an outside observer can see of the institution&#39;s internet-facing TLS endpoints. It is not a complete cryptographic inventory, carries no score, and is not a pass or fail result. A short list here says nothing about systems this run could not see.</span><span class="ar" lang="ar">يعرض ما يمكن لمراقب خارجي رؤيته من نقاط TLS المكشوفة على الإنترنت للمؤسسة. وهو ليس جرداً تشفيرياً كاملاً، ولا يتضمن درجة، وليس نتيجة نجاح أو رسوب. قلّة العناصر هنا لا تعني شيئاً عن الأنظمة التي لم يستطع هذا الفحص رؤيتها.</span></p>
+ </div>
+
+ <div class="cols">
+  <div>
+   <h3><span class="en" lang="en">What was examined</span><span class="ar" lang="ar">ما الذي فُحص</span></h3>
+   <ul class="plain">
+    <li><span class="en" lang="en">Domains and names found from the seeds, in this run&#39;s scope:</span><span class="ar" lang="ar">النطاقات والأسماء التي وُجدت انطلاقاً من نقاط البداية ضمن نطاق هذا الفحص:</span> <b>2</b> <span class="en" lang="en">endpoint(s) probed, </span><span class="ar" lang="ar">نقطة فُحصت، </span><b>2</b> <span class="en" lang="en">answered TLS.</span><span class="ar" lang="ar">استجابت لـ TLS.</span></li>
+    <li><span class="en" lang="en">TLS handshake on port(s)</span><span class="ar" lang="ar">مصافحة TLS على المنفذ</span> <span class="ltr">443</span>: <span class="en" lang="en">protocol version, cipher suite, negotiated key-exchange group, certificate chain.</span><span class="ar" lang="ar">إصدار البروتوكول وحزمة التشفير ومجموعة تبادل المفاتيح المتفاوض عليها وسلسلة الشهادات.</span></li>
+    <li><span class="en" lang="en">Whether each server accepts a post-quantum hybrid group, by one extra handshake.</span><span class="ar" lang="ar">قبول كل خادم لمجموعة هجينة مقاومة للحوسبة الكمية، بمصافحة إضافية واحدة.</span></li>
+    <li><span class="en" lang="en">Discovery from public records: certificate transparency, passive DNS and DNS lookups. Sources that answered are in section 9.</span><span class="ar" lang="ar">الاكتشاف من السجلات العامة: شفافية الشهادات وDNS السلبي واستعلامات DNS. المصادر التي أجابت في القسم 9.</span></li>
+    <li><span class="en" lang="en">Depth limit</span><span class="ar" lang="ar">حد العمق</span> <b>1</b>, <span class="en" lang="en">host limit</span><span class="ar" lang="ar">حد المضيفين</span> <b>10</b>, <span class="en" lang="en">time budget</span><span class="ar" lang="ar">الميزانية الزمنية</span> <span class="ltr">1m30s</span>.</li>
+   </ul>
+  </div>
+  <div>
+   <h3><span class="en" lang="en">What was NOT examined</span><span class="ar" lang="ar">ما الذي لم يُفحص</span></h3>
+   <ul class="plain">
+    <li><span class="en" lang="en">Internal systems (not reachable from the internet) were not examined.</span><span class="ar" lang="ar">لم تُفحص الأنظمة الداخلية (غير المتاحة من الإنترنت).</span></li>
+    <li><span class="en" lang="en">HSMs, payment devices, ATMs/POS, SWIFT, mada/SARIE links, core banking, database and disk encryption, backups, VPN, Wi-Fi, S/MIME and code signing were not examined; record them in the Manual assets sheet.</span><span class="ar" lang="ar">لم تُفحص وحدات HSM وأجهزة الدفع وأجهزة الصراف ونقاط البيع وSWIFT وروابط مدى وسريع والأنظمة المصرفية الأساسية وتشفير قواعد البيانات والأقراص والنسخ الاحتياطية وVPN وWi-Fi وS/MIME وتوقيع الشيفرة؛ سجّلها في ورقة الأصول اليدوية.</span></li>
+    <li><span class="en" lang="en">Source code, files, keystores and container images were not examined.</span><span class="ar" lang="ar">لم تُفحص الشيفرة المصدرية والملفات ومخازن المفاتيح وصور الحاويات.</span></li>
+    <li><span class="en" lang="en">Third-party and vendor-run systems were recorded as dependencies only, never probed.</span><span class="ar" lang="ar">سُجّلت أنظمة الأطراف الثالثة والموردين كاعتماديات فقط ولم تُفحص.</span></li>
+    <li><span class="en" lang="en">Only TLS on port(s) 443 was probed; other protocols (SSH, STARTTLS mail, IPsec) were not.</span><span class="ar" lang="ar">فُحص TLS على المنفذ 443 فقط؛ لم تُفحص بروتوكولات أخرى (SSH وSTARTTLS للبريد وIPsec).</span></li>
+    <li><span class="en" lang="en">One handshake per address from one vantage point at one time; geo-blocking, WAF rules and load balancers can change the result. A CDN-fronted host shows the CDN edge, not the origin behind it.</span><span class="ar" lang="ar">مصافحة واحدة لكل عنوان من موقع واحد في وقت واحد؛ قد يغيّر الحجب الجغرافي وقواعد جدار الحماية وموازنات الحمل النتيجة. المضيف خلف شبكة CDN يظهر حافة الشبكة لا الخادم الأصلي.</span></li>
+    <li><span class="en" lang="en">9 name(s) found in public records no longer resolve; confirm they are decommissioned.</span><span class="ar" lang="ar">9 اسماً وُجد في السجلات العامة لم يعد يُحل؛ يرجى تأكيد إيقافه.</span></li>
+    <li><span class="en" lang="en">4 candidate(s) were found with evidence but not probed until confirmed.</span><span class="ar" lang="ar">4 مرشحاً وُجد مع الدليل ولم يُفحص حتى يُؤكَّد.</span></li>
+    <li><span class="en" lang="en">Source commoncrawl answered 0 of 1 queries.</span><span class="ar" lang="ar">أجاب المصدر commoncrawl على 0 من 1 استعلاماً.</span></li>
+    <li><span class="en" lang="en">Source dns answered 11 of 12 queries.</span><span class="ar" lang="ar">أجاب المصدر dns على 11 من 12 استعلاماً.</span></li>
+    <li><span class="en" lang="en">Source otx was skipped: no key (set HASR_OTX_KEY).</span><span class="ar" lang="ar">تم تخطي المصدر otx: no key (set HASR_OTX_KEY).</span></li>
+    <li><span class="en" lang="en">Source waybackarchive answered 0 of 1 queries.</span><span class="ar" lang="ar">أجاب المصدر waybackarchive على 0 من 1 استعلاماً.</span></li>
+    
+   </ul>
+  </div>
+ </div>
+ <p class="note"><span class="en" lang="en">Classification follows NIST (FIPS 203/204/205, IR 8547). NIST dates do not bind Saudi institutions; the national reference is the NCA National Cryptographic Standards, whose revision was not final when these rules were written. Nothing here is endorsed by or submitted to SAMA.</span><span class="ar" lang="ar">يعتمد التصنيف على معايير NIST (FIPS 203/204/205 وIR 8547). تواريخ NIST لا تلزم المؤسسات السعودية؛ والمرجع الوطني هو المعايير الوطنية للتشفير الصادرة عن الهيئة الوطنية للأمن السيبراني، ولم تكن نسختها المحدّثة نهائية عند كتابة هذه القواعد. لا يعني هذا التقرير أي اعتماد من ساما ولم يُرسل إليها.</span></p>
+</section>
+
+<section id="summary">
+ <h2><span class="n">2</span><span class="en" lang="en">Summary</span><span class="ar" lang="ar">الملخص</span></h2>
+ <p class="muted small"><span class="en" lang="en">Counts of endpoints, not a score. Quantum status and exposure refer to the key exchange each server negotiated.</span><span class="ar" lang="ar">أعداد النقاط وليست درجة. تشير الحالة الكمية والتعرض إلى تبادل المفاتيح الذي تفاوض عليه كل خادم.</span></p>
+ <div class="grid3">
+  <div>
+   <h3><span class="en" lang="en">By quantum status</span><span class="ar" lang="ar">حسب الحالة الكمية</span></h3>
+   <table class="bars"><tbody>
+   <tr><td><span class="pill pq-hybrid"><span class="en" lang="en">Post-quantum hybrid</span><span class="ar" lang="ar">هجين مقاوم للحوسبة الكمية</span></span></td><td class="bar-c"><div class="fill" style="width:100%"></div></td><td class="num"><b>2</b></td></tr>
+   
+   </tbody></table>
+  </div>
+  <div>
+   <h3><span class="en" lang="en">By harvest-now-decrypt-later exposure</span><span class="ar" lang="ar">حسب التعرض لهجوم الحصاد ثم الفك لاحقاً</span></h3>
+   <table class="bars"><tbody>
+   <tr><td><span class="pill protected"><span class="en" lang="en">Protected</span><span class="ar" lang="ar">محمي</span></span></td><td class="bar-c"><div class="fill" style="width:100%"></div></td><td class="num"><b>2</b></td></tr>
+   
+   </tbody></table>
+  </div>
+  <div>
+   <h3><span class="en" lang="en">By provisional migration priority</span><span class="ar" lang="ar">حسب أولوية الانتقال المبدئية</span></h3>
+   <table class="bars"><tbody>
+   <tr><td><span class="pill P4">P4</span></td><td class="bar-c"><div class="fill" style="width:100%"></div></td><td class="num"><b>2</b></td></tr>
+   
+   </tbody></table>
+   <p class="note"><span class="en" lang="en">From a published rule table (section 9). Sensitivity is not known to the scanner: your team enters it in the workbook.</span><span class="ar" lang="ar">من جدول قواعد منشور (القسم 9). الماسح لا يعرف الحساسية: يُدخلها فريقكم في ملف Excel.</span></p>
+  </div>
+ </div>
+</section>
+
+<section id="endpoints">
+ <h2><span class="n">3</span><span class="en" lang="en">Endpoints</span><span class="ar" lang="ar">نقاط النهاية</span></h2>
+ <table>
+  <thead><tr>
+   <th><span class="en" lang="en">Endpoint</span><span class="ar" lang="ar">النقطة</span></th><th>TLS</th><th><span class="en" lang="en">Key exchange</span><span class="ar" lang="ar">تبادل المفاتيح</span></th><th><span class="en" lang="en">Hybrid accepted</span><span class="ar" lang="ar">قبول الهجين</span></th><th><span class="en" lang="en">Certificate key</span><span class="ar" lang="ar">مفتاح الشهادة</span></th><th><span class="en" lang="en">Quantum status</span><span class="ar" lang="ar">الحالة الكمية</span></th><th>HNDL</th><th><span class="en" lang="en">Priority</span><span class="ar" lang="ar">الأولوية</span></th><th><span class="en" lang="en">Third party</span><span class="ar" lang="ar">الطرف الثالث</span></th>
+  </tr></thead>
+  <tbody>
+  <tr>
+   <td><span class="ltr mono">alshehri.dev:443</span><div class="small muted ltr">104.21.63.190</div></td>
+   
+   <td><span class="ltr">1.3</span></td>
+   <td class="nw"><span class="ltr mono">X25519MLKEM768</span></td>
+   <td><span class="en" lang="en">yes</span><span class="ar" lang="ar">نعم</span></td>
+   <td><span class="ltr">ECDSA 256</span><div class="small muted"><span class="en" lang="en">until</span><span class="ar" lang="ar">حتى</span> <span class="ltr">2027-02-12</span></div></td>
+   <td><span class="pill pq-hybrid"><span class="en" lang="en">Post-quantum hybrid</span><span class="ar" lang="ar">هجين مقاوم للحوسبة الكمية</span></span></td>
+   <td><span class="pill protected"><span class="en" lang="en">Protected</span><span class="ar" lang="ar">محمي</span></span></td>
+   <td><span class="pill P4">P4</span></td>
+   <td>cloudflare</td>
+   
+  </tr>
+  <tr>
+   <td><span class="ltr mono">house.alshehri.dev:443</span><div class="small muted ltr">172.67.171.179</div></td>
+   
+   <td><span class="ltr">1.3</span></td>
+   <td class="nw"><span class="ltr mono">X25519MLKEM768</span></td>
+   <td><span class="en" lang="en">yes</span><span class="ar" lang="ar">نعم</span></td>
+   <td><span class="ltr">ECDSA 256</span><div class="small muted"><span class="en" lang="en">until</span><span class="ar" lang="ar">حتى</span> <span class="ltr">2027-02-12</span></div></td>
+   <td><span class="pill pq-hybrid"><span class="en" lang="en">Post-quantum hybrid</span><span class="ar" lang="ar">هجين مقاوم للحوسبة الكمية</span></span></td>
+   <td><span class="pill protected"><span class="en" lang="en">Protected</span><span class="ar" lang="ar">محمي</span></span></td>
+   <td><span class="pill P4">P4</span></td>
+   <td>cloudflare</td>
+   
+  </tr>
+  
+  </tbody>
+ </table>
+</section>
+
+<section id="certs">
+ <h2><span class="n">4</span><span class="en" lang="en">Certificates expiring</span><span class="ar" lang="ar">شهادات قاربت على الانتهاء</span></h2>
+ <p class="muted small"><span class="en" lang="en">Leaf certificates that expire within</span><span class="ar" lang="ar">الشهادات الطرفية التي تنتهي خلال</span> 90 <span class="en" lang="en">days of the run, or have already expired.</span><span class="ar" lang="ar">يوماً من تاريخ الفحص أو انتهت بالفعل.</span> <span class="en" lang="en">Total certificates seen:</span><span class="ar" lang="ar">إجمالي الشهادات المرصودة:</span> <b>16</b>.</p>
+ 
+ <table><thead><tr><th><span class="en" lang="en">Subject</span><span class="ar" lang="ar">الموضوع</span></th><th><span class="en" lang="en">Issuer</span><span class="ar" lang="ar">الجهة المصدرة</span></th><th><span class="en" lang="en">Key</span><span class="ar" lang="ar">المفتاح</span></th><th><span class="en" lang="en">Valid until</span><span class="ar" lang="ar">صالحة حتى</span></th><th class="num"><span class="en" lang="en">Days left</span><span class="ar" lang="ar">الأيام المتبقية</span></th><th><span class="en" lang="en">Endpoints</span><span class="ar" lang="ar">النقاط</span></th></tr></thead><tbody>
+ <tr><td><span class="ltr mono">alshehri.dev</span></td><td>WE1</td><td><span class="ltr">ECDSA 256</span></td><td><span class="ltr">2027-02-12</span></td><td class="num">69</td><td><span class="ltr mono small">alshehri.dev:443, house.alshehri.dev:443</span></td></tr>
+ </tbody></table>
+ 
+</section>
+
+<section id="tree">
+ <h2><span class="n">5</span><span class="en" lang="en">Discovery tree: how each name was found</span><span class="ar" lang="ar">شجرة الاكتشاف: كيف وُجد كل اسم</span></h2>
+ <p class="muted small"><span class="en" lang="en">Each entry shows the route that first led to it (“found via”). Other routes to the same name are listed as “also seen via”. Names were accepted into scope only on the evidence shown; everything else is a candidate or a third party.</span><span class="ar" lang="ar">يظهر لكل عنصر المسار الذي قاد إليه أولاً («وُجد عبر»). وتُدرج المسارات الأخرى إلى الاسم نفسه تحت «شوهد أيضاً عبر». لم تُقبل الأسماء ضمن النطاق إلا بالدليل المعروض؛ وما عداها مرشح أو طرف ثالث.</span>
+ 24 <span class="en" lang="en">nodes,</span><span class="ar" lang="ar">عقدة،</span> 40 <span class="en" lang="en">links.</span><span class="ar" lang="ar">رابطاً.</span></p>
+ <ul class="tree">
+ <li><details open><summary><span class="ltr mono">alshehri.dev</span><span class="badge in-scope">in-scope</span><span class="via"><span class="en" lang="en">starting point</span><span class="ar" lang="ar">نقطة بداية</span></span></summary>
+<ul><li><details open><summary><span class="ltr mono">alshehri.dev</span><span class="badge in-scope">in-scope</span><span class="via"><span class="en" lang="en">found via</span><span class="ar" lang="ar">وُجد عبر</span> <span class="ltr">alshehri.dev → seed</span></span><div class="also"><span class="en" lang="en">also seen via</span><span class="ar" lang="ar">شوهد أيضاً عبر</span> <span class="ltr">alshehri.dev → passive (thc): thc</span></div><div class="also"><span class="en" lang="en">also seen via</span><span class="ar" lang="ar">شوهد أيضاً عبر</span> <span class="ltr">alshehri.dev → ct (crtsh): crt.sh id 25981751515, not after 2026-07-30T16:40:54</span></div></summary>
+<ul><li><div class="leaf"><span class="ltr mono">104.21.63.190</span><span class="badge in-scope">in-scope</span><span class="badge">cloudflare</span><span class="via"><span class="en" lang="en">found via</span><span class="ar" lang="ar">وُجد عبر</span> <span class="ltr">alshehri.dev → a (dns)</span></span></div>
+</li><li><div class="leaf"><span class="ltr mono">cloudflare</span><span class="badge third-party">third-party</span><span class="via"><span class="en" lang="en">found via</span><span class="ar" lang="ar">وُجد عبر</span> <span class="ltr">alshehri.dev → terminated-by (cdncheck): 104.21.63.190</span></span><div class="also"><span class="en" lang="en">also seen via</span><span class="ar" lang="ar">شوهد أيضاً عبر</span> <span class="ltr">house.alshehri.dev → terminated-by (cdncheck): 172.67.171.179</span></div></div>
+</li></ul></details>
+</li><li><div class="leaf"><span class="ltr mono">api.alshehri.dev</span><span class="badge in-scope">in-scope</span><span class="badge"><span class="en" lang="en">does not resolve</span><span class="ar" lang="ar">لا يُحل</span></span><span class="via"><span class="en" lang="en">found via</span><span class="ar" lang="ar">وُجد عبر</span> <span class="ltr">alshehri.dev → passive (thc): thc</span></span><div class="also"><span class="en" lang="en">also seen via</span><span class="ar" lang="ar">شوهد أيضاً عبر</span> <span class="ltr">alshehri.dev → ct (crtsh): crt.sh id 25820040957, not after 2026-07-25T17:32:17</span></div></div>
+</li><li><div class="leaf"><span class="ltr mono">api.samaralayoun.alshehri.dev</span><span class="badge in-scope">in-scope</span><span class="badge"><span class="en" lang="en">does not resolve</span><span class="ar" lang="ar">لا يُحل</span></span><span class="via"><span class="en" lang="en">found via</span><span class="ar" lang="ar">وُجد عبر</span> <span class="ltr">alshehri.dev → passive (thc): thc</span></span><div class="also"><span class="en" lang="en">also seen via</span><span class="ar" lang="ar">شوهد أيضاً عبر</span> <span class="ltr">alshehri.dev → ct (crtsh): crt.sh id 26276572520, not after 2026-08-10T07:15:53</span></div></div>
+</li><li><div class="leaf"><span class="ltr mono">app.samaralayoun.alshehri.dev</span><span class="badge in-scope">in-scope</span><span class="badge"><span class="en" lang="en">does not resolve</span><span class="ar" lang="ar">لا يُحل</span></span><span class="via"><span class="en" lang="en">found via</span><span class="ar" lang="ar">وُجد عبر</span> <span class="ltr">alshehri.dev → passive (thc): thc</span></span><div class="also"><span class="en" lang="en">also seen via</span><span class="ar" lang="ar">شوهد أيضاً عبر</span> <span class="ltr">alshehri.dev → ct (crtsh): crt.sh id 26276550554, not after 2026-08-10T07:15:56</span></div></div>
+</li><li><div class="leaf"><span class="ltr mono">brian.ns.cloudflare.com</span><span class="badge third-party">third-party</span><span class="badge">cloudflare.com</span><span class="via"><span class="en" lang="en">found via</span><span class="ar" lang="ar">وُجد عبر</span> <span class="ltr">alshehri.dev → ns (dns): NS brian.ns.cloudflare.com</span></span></div>
+</li><li><div class="leaf"><span class="ltr mono">gpt.alshehri.dev</span><span class="badge in-scope">in-scope</span><span class="badge"><span class="en" lang="en">does not resolve</span><span class="ar" lang="ar">لا يُحل</span></span><span class="via"><span class="en" lang="en">found via</span><span class="ar" lang="ar">وُجد عبر</span> <span class="ltr">alshehri.dev → passive (thc): thc</span></span><div class="also"><span class="en" lang="en">also seen via</span><span class="ar" lang="ar">شوهد أيضاً عبر</span> <span class="ltr">alshehri.dev → ct (crtsh): crt.sh id 25754541695, not after 2026-07-23T18:36:19</span></div></div>
+</li><li><details open><summary><span class="ltr mono">house.alshehri.dev</span><span class="badge in-scope">in-scope</span><span class="via"><span class="en" lang="en">found via</span><span class="ar" lang="ar">وُجد عبر</span> <span class="ltr">alshehri.dev → passive (thc): thc</span></span><div class="also"><span class="en" lang="en">also seen via</span><span class="ar" lang="ar">شوهد أيضاً عبر</span> <span class="ltr">alshehri.dev → ct (certspotter): certspotter issuance 18381703080, not after 2027-02-12T20:54:03Z</span></div></summary>
+<ul><li><div class="leaf"><span class="ltr mono">172.67.171.179</span><span class="badge in-scope">in-scope</span><span class="badge">cloudflare</span><span class="via"><span class="en" lang="en">found via</span><span class="ar" lang="ar">وُجد عبر</span> <span class="ltr">house.alshehri.dev → a (dns)</span></span></div>
+</li></ul></details>
+</li><li><div class="leaf"><span class="ltr mono">mail.alshehri.dev</span><span class="badge in-scope">in-scope</span><span class="badge"><span class="en" lang="en">does not resolve</span><span class="ar" lang="ar">لا يُحل</span></span><span class="via"><span class="en" lang="en">found via</span><span class="ar" lang="ar">وُجد عبر</span> <span class="ltr">alshehri.dev → passive (thc): thc</span></span><div class="also"><span class="en" lang="en">also seen via</span><span class="ar" lang="ar">شوهد أيضاً عبر</span> <span class="ltr">alshehri.dev → ct (crtsh): crt.sh id 25859048320, not after 2026-07-26T21:09:00</span></div></div>
+</li><li><div class="leaf"><span class="ltr mono">mary.ns.cloudflare.com</span><span class="badge third-party">third-party</span><span class="badge">cloudflare.com</span><span class="via"><span class="en" lang="en">found via</span><span class="ar" lang="ar">وُجد عبر</span> <span class="ltr">alshehri.dev → ns (dns): NS mary.ns.cloudflare.com</span></span></div>
+</li><li><div class="leaf"><span class="ltr mono">route1.mx.cloudflare.net</span><span class="badge third-party">third-party</span><span class="badge">mx.cloudflare.net</span><span class="via"><span class="en" lang="en">found via</span><span class="ar" lang="ar">وُجد عبر</span> <span class="ltr">alshehri.dev → mx (dns): MX route1.mx.cloudflare.net</span></span></div>
+</li><li><div class="leaf"><span class="ltr mono">route2.mx.cloudflare.net</span><span class="badge third-party">third-party</span><span class="badge">mx.cloudflare.net</span><span class="via"><span class="en" lang="en">found via</span><span class="ar" lang="ar">وُجد عبر</span> <span class="ltr">alshehri.dev → mx (dns): MX route2.mx.cloudflare.net</span></span></div>
+</li><li><div class="leaf"><span class="ltr mono">route3.mx.cloudflare.net</span><span class="badge third-party">third-party</span><span class="badge">mx.cloudflare.net</span><span class="via"><span class="en" lang="en">found via</span><span class="ar" lang="ar">وُجد عبر</span> <span class="ltr">alshehri.dev → mx (dns): MX route3.mx.cloudflare.net</span></span></div>
+</li><li><div class="leaf"><span class="ltr mono">samaralayoun.alshehri.dev</span><span class="badge in-scope">in-scope</span><span class="badge"><span class="en" lang="en">does not resolve</span><span class="ar" lang="ar">لا يُحل</span></span><span class="via"><span class="en" lang="en">found via</span><span class="ar" lang="ar">وُجد عبر</span> <span class="ltr">alshehri.dev → passive (thc): thc</span></span><div class="also"><span class="en" lang="en">also seen via</span><span class="ar" lang="ar">شوهد أيضاً عبر</span> <span class="ltr">alshehri.dev → ct (crtsh): crt.sh id 25959773900, not after 2026-07-29T23:07:27</span></div></div>
+</li><li><div class="leaf"><span class="ltr mono">shop.samaralayoun.alshehri.dev</span><span class="badge in-scope">in-scope</span><span class="badge"><span class="en" lang="en">does not resolve</span><span class="ar" lang="ar">لا يُحل</span></span><span class="via"><span class="en" lang="en">found via</span><span class="ar" lang="ar">وُجد عبر</span> <span class="ltr">alshehri.dev → passive (thc): thc</span></span><div class="also"><span class="en" lang="en">also seen via</span><span class="ar" lang="ar">شوهد أيضاً عبر</span> <span class="ltr">alshehri.dev → ct (crtsh): crt.sh id 26276561790, not after 2026-08-10T07:15:54</span></div></div>
+</li><li><div class="leaf"><span class="ltr mono">staging.samaralayoun.alshehri.dev</span><span class="badge in-scope">in-scope</span><span class="badge"><span class="en" lang="en">does not resolve</span><span class="ar" lang="ar">لا يُحل</span></span><span class="via"><span class="en" lang="en">found via</span><span class="ar" lang="ar">وُجد عبر</span> <span class="ltr">alshehri.dev → passive (thc): thc</span></span><div class="also"><span class="en" lang="en">also seen via</span><span class="ar" lang="ar">شوهد أيضاً عبر</span> <span class="ltr">alshehri.dev → ct (crtsh): crt.sh id 26276572138, not after 2026-08-10T07:15:53</span></div></div>
+</li><li><div class="leaf"><span class="ltr mono">taameen-custom.alshehri.dev</span><span class="badge candidate">candidate</span><span class="via"><span class="en" lang="en">found via</span><span class="ar" lang="ar">وُجد عبر</span> <span class="ltr">alshehri.dev → passive (thc): thc</span></span><div class="also"><span class="en" lang="en">also seen via</span><span class="ar" lang="ar">شوهد أيضاً عبر</span> <span class="ltr">alshehri.dev → ct (certspotter): certspotter issuance 18213115809, not after 2027-02-04T17:54:24Z</span></div></div>
+</li><li><div class="leaf"><span class="ltr mono">taameen-kumo.alshehri.dev</span><span class="badge candidate">candidate</span><span class="via"><span class="en" lang="en">found via</span><span class="ar" lang="ar">وُجد عبر</span> <span class="ltr">alshehri.dev → passive (thc): thc</span></span><div class="also"><span class="en" lang="en">also seen via</span><span class="ar" lang="ar">شوهد أيضاً عبر</span> <span class="ltr">alshehri.dev → ct (certspotter): certspotter issuance 18213129683, not after 2027-02-04T17:54:49Z</span></div></div>
+</li><li><div class="leaf"><span class="ltr mono">taameen.alshehri.dev</span><span class="badge candidate">candidate</span><span class="via"><span class="en" lang="en">found via</span><span class="ar" lang="ar">وُجد عبر</span> <span class="ltr">alshehri.dev → passive (thc): thc</span></span><div class="also"><span class="en" lang="en">also seen via</span><span class="ar" lang="ar">شوهد أيضاً عبر</span> <span class="ltr">alshehri.dev → ct (certspotter): certspotter issuance 18213596551, not after 2027-02-04T18:27:55Z</span></div></div>
+</li><li><div class="leaf"><span class="ltr mono">test.samaralayoun.alshehri.dev</span><span class="badge in-scope">in-scope</span><span class="badge"><span class="en" lang="en">does not resolve</span><span class="ar" lang="ar">لا يُحل</span></span><span class="via"><span class="en" lang="en">found via</span><span class="ar" lang="ar">وُجد عبر</span> <span class="ltr">alshehri.dev → passive (thc): thc</span></span><div class="also"><span class="en" lang="en">also seen via</span><span class="ar" lang="ar">شوهد أيضاً عبر</span> <span class="ltr">alshehri.dev → ct (crtsh): crt.sh id 26276560553, not after 2026-08-10T07:15:55</span></div></div>
+</li><li><div class="leaf"><span class="ltr mono">www.alshehri.dev</span><span class="badge candidate">candidate</span><span class="via"><span class="en" lang="en">found via</span><span class="ar" lang="ar">وُجد عبر</span> <span class="ltr">alshehri.dev → passive (thc): thc</span></span><div class="also"><span class="en" lang="en">also seen via</span><span class="ar" lang="ar">شوهد أيضاً عبر</span> <span class="ltr">alshehri.dev → ct (crtsh): crt.sh id 2767843200, not after 2020-07-23T20:58:12</span></div></div>
+</li></ul></details>
+</li>
+ </ul>
+</section>
+
+<section id="candidates">
+ <h2><span class="n">6</span><span class="en" lang="en">Candidates to confirm</span><span class="ar" lang="ar">مرشحون للتأكيد</span></h2>
+ <p class="muted small"><span class="en" lang="en">Found with evidence but never probed. Confirm in the workbook (Candidates sheet) to include them in the next run.</span><span class="ar" lang="ar">وُجدوا مع الدليل ولم يُفحصوا. أكّدوا في ملف Excel (ورقة المرشحين) لإدراجهم في الفحص التالي.</span></p>
+ 
+ <table><thead><tr><th><span class="en" lang="en">Name</span><span class="ar" lang="ar">الاسم</span></th><th><span class="en" lang="en">Type</span><span class="ar" lang="ar">النوع</span></th><th><span class="en" lang="en">Why a candidate</span><span class="ar" lang="ar">سبب الترشيح</span></th><th><span class="en" lang="en">Evidence</span><span class="ar" lang="ar">الدليل</span></th></tr></thead><tbody>
+ <tr><td><span class="ltr mono">taameen-custom.alshehri.dev</span></td><td>host</td><td><span class="en" lang="en">Beyond the host or domain limit</span><span class="ar" lang="ar">تجاوز حد المضيفين أو النطاقات</span></td><td class="small"><span class="ltr">alshehri.dev → passive (thc): thc</span></td></tr><tr><td><span class="ltr mono">taameen-kumo.alshehri.dev</span></td><td>host</td><td><span class="en" lang="en">Beyond the host or domain limit</span><span class="ar" lang="ar">تجاوز حد المضيفين أو النطاقات</span></td><td class="small"><span class="ltr">alshehri.dev → passive (thc): thc</span></td></tr><tr><td><span class="ltr mono">taameen.alshehri.dev</span></td><td>host</td><td><span class="en" lang="en">Beyond the host or domain limit</span><span class="ar" lang="ar">تجاوز حد المضيفين أو النطاقات</span></td><td class="small"><span class="ltr">alshehri.dev → passive (thc): thc</span></td></tr><tr><td><span class="ltr mono">www.alshehri.dev</span></td><td>host</td><td><span class="en" lang="en">Beyond the host or domain limit</span><span class="ar" lang="ar">تجاوز حد المضيفين أو النطاقات</span></td><td class="small"><span class="ltr">alshehri.dev → passive (thc): thc</span></td></tr>
+ </tbody></table>
+ 
+</section>
+
+<section id="third">
+ <h2><span class="n">7</span><span class="en" lang="en">Third parties</span><span class="ar" lang="ar">الأطراف الثالثة</span></h2>
+ <p class="muted small"><span class="en" lang="en">Recorded as dependencies. Never probed or expanded; their configuration is not the institution&#39;s finding.</span><span class="ar" lang="ar">مسجلة كاعتماديات. لم تُفحص ولم يُتوسَّع فيها؛ وإعداداتها ليست ملاحظة على المؤسسة.</span></p>
+ 
+ <table><thead><tr><th><span class="en" lang="en">Name</span><span class="ar" lang="ar">الاسم</span></th><th><span class="en" lang="en">Kind</span><span class="ar" lang="ar">النوع</span></th><th><span class="en" lang="en">Provider</span><span class="ar" lang="ar">المزوّد</span></th><th><span class="en" lang="en">Why a third party</span><span class="ar" lang="ar">السبب</span></th></tr></thead><tbody>
+ <tr><td><span class="ltr mono">brian.ns.cloudflare.com</span></td><td>dns</td><td>cloudflare.com</td><td><span class="en" lang="en">DNS provider (NS)</span><span class="ar" lang="ar">مزوّد DNS (NS)</span></td></tr><tr><td><span class="ltr mono">cloudflare</span></td><td></td><td></td><td><span class="en" lang="en">CDN / WAF / cloud edge</span><span class="ar" lang="ar">شبكة توصيل محتوى / جدار حماية / سحابة</span></td></tr><tr><td><span class="ltr mono">mary.ns.cloudflare.com</span></td><td>dns</td><td>cloudflare.com</td><td><span class="en" lang="en">DNS provider (NS)</span><span class="ar" lang="ar">مزوّد DNS (NS)</span></td></tr><tr><td><span class="ltr mono">route1.mx.cloudflare.net</span></td><td>mail</td><td>mx.cloudflare.net</td><td><span class="en" lang="en">Mail provider (MX)</span><span class="ar" lang="ar">مزوّد البريد (MX)</span></td></tr><tr><td><span class="ltr mono">route2.mx.cloudflare.net</span></td><td>mail</td><td>mx.cloudflare.net</td><td><span class="en" lang="en">Mail provider (MX)</span><span class="ar" lang="ar">مزوّد البريد (MX)</span></td></tr><tr><td><span class="ltr mono">route3.mx.cloudflare.net</span></td><td>mail</td><td>mx.cloudflare.net</td><td><span class="en" lang="en">Mail provider (MX)</span><span class="ar" lang="ar">مزوّد البريد (MX)</span></td></tr>
+ </tbody></table>
+ 
+</section>
+
+<section id="sama">
+ <h2><span class="n">8</span><span class="en" lang="en">Mapping to the circular&#39;s wording</span><span class="ar" lang="ar">الربط بنص التعميم</span></h2>
+ <p class="muted small"><span class="en" lang="en">Our reading of the translated circular (No. 482021280); the Arabic original governs and an examiner may expect something else. The circular names no algorithm, field list or file format.</span><span class="ar" lang="ar">قراءتنا للتعميم المترجم (رقم 482021280)؛ والنص العربي هو المرجع وقد يتوقع الفاحص شيئاً مختلفاً. لا يحدد التعميم خوارزمية ولا قائمة حقول ولا صيغة ملف.</span></p>
+ <table><thead><tr><th><span class="en" lang="en">Circular wording</span><span class="ar" lang="ar">نص التعميم</span></th><th><span class="en" lang="en">What this tool fills</span><span class="ar" lang="ar">ما تملؤه الأداة</span></th><th><span class="en" lang="en">What only people can fill</span><span class="ar" lang="ar">ما لا يملؤه إلا البشر</span></th><th><span class="en" lang="en">Where it appears</span><span class="ar" lang="ar">موضعه</span></th></tr></thead><tbody>
+ <tr><td><span class="en" lang="en">Procedures are accurate and comprehensive</span><span class="ar" lang="ar">دقة وشمولية الإجراءات</span></td><td><span class="en" lang="en">Method, tool and rule versions, sources that answered, time, hosts unreachable, candidates not confirmed</span><span class="ar" lang="ar">المنهجية وإصدارات الأداة والقواعد، المصادر التي أجابت، الوقت، المضيفون غير المتاحين، المرشحون غير المؤكدين</span></td><td><span class="en" lang="en">Sign-off; comparison with the CMDB / asset register</span><span class="ar" lang="ar">الاعتماد؛ المقارنة مع قاعدة بيانات إدارة التهيئة / سجل الأصول</span></td><td><span class="en" lang="en">Procedure and coverage sheet; sections 1 and 9</span><span class="ar" lang="ar">ورقة التغطية؛ القسمان 1 و9</span></td></tr><tr><td><span class="en" lang="en">Identify all cryptographic assets</span><span class="ar" lang="ar">حصر جميع الأصول التشفيرية</span></td><td><span class="en" lang="en">Certificates, protocols and algorithms found at internet-facing endpoints</span><span class="ar" lang="ar">الشهادات والبروتوكولات والخوارزميات في النقاط المكشوفة على الإنترنت</span></td><td><span class="en" lang="en">HSMs, payment devices, vendor-run systems (manual sheet)</span><span class="ar" lang="ar">وحدات HSM وأجهزة الدفع والأنظمة التي يديرها الموردون (الورقة اليدوية)</span></td><td><span class="en" lang="en">Inventory sheet; CBOM JSON</span><span class="ar" lang="ar">ورقة الجرد؛ ملف CBOM</span></td></tr><tr><td><span class="en" lang="en">Data, systems and services associated with the assets</span><span class="ar" lang="ar">البيانات والأنظمة والخدمات المرتبطة بالأصول</span></td><td><span class="en" lang="en">Hostname, IP, port, hosting party</span><span class="ar" lang="ar">اسم المضيف وعنوان IP والمنفذ والجهة المستضيفة</span></td><td><span class="en" lang="en">System name, service, data handled, owner</span><span class="ar" lang="ar">اسم النظام والخدمة والبيانات المعالجة والمالك</span></td><td><span class="en" lang="en">Human columns in the Inventory sheet</span><span class="ar" lang="ar">أعمدة الإدخال البشري في ورقة الجرد</span></td></tr><tr><td><span class="en" lang="en">Classify by sensitivity</span><span class="ar" lang="ar">التصنيف حسب الحساسية</span></td><td><span class="en" lang="en">Internet-facing or internal</span><span class="ar" lang="ar">مكشوف على الإنترنت أو داخلي</span></td><td><span class="en" lang="en">Data classification, confidentiality lifetime</span><span class="ar" lang="ar">تصنيف البيانات ومدة السرية</span></td><td><span class="en" lang="en">Human columns in the Inventory sheet</span><span class="ar" lang="ar">أعمدة الإدخال البشري في ورقة الجرد</span></td></tr><tr><td><span class="en" lang="en">Classify by migration priority</span><span class="ar" lang="ar">التصنيف حسب أولوية الانتقال</span></td><td><span class="en" lang="en">Provisional priority from published rules (not a score)</span><span class="ar" lang="ar">أولوية مبدئية من قواعد منشورة (وليست درجة)</span></td><td><span class="en" lang="en">Override with a reason</span><span class="ar" lang="ar">التعديل مع ذكر السبب</span></td><td><span class="en" lang="en">Priority columns; section 2</span><span class="ar" lang="ar">أعمدة الأولوية؛ القسم 2</span></td></tr><tr><td><span class="en" lang="en">Assess cryptographic resilience of priority assets</span><span class="ar" lang="ar">تقييم المرونة التشفيرية للأصول ذات الأولوية</span></td><td><span class="en" lang="en">Quantum status, harvest-now-decrypt-later exposure, NIST status, agility indicators</span><span class="ar" lang="ar">الحالة الكمية والتعرض لهجوم الحصاد ثم الفك لاحقاً وحالة NIST ومؤشرات المرونة</span></td><td><span class="en" lang="en">Whether the platform can be upgraded</span><span class="ar" lang="ar">إمكانية ترقية المنصة</span></td><td><span class="en" lang="en">Per-asset fields; sections 2 and 3</span><span class="ar" lang="ar">حقول كل أصل؛ القسمان 2 و3</span></td></tr><tr><td><span class="en" lang="en">Constraints and challenges</span><span class="ar" lang="ar">القيود والتحديات</span></td><td><span class="en" lang="en">Legacy protocol evidence, vendor-terminated TLS</span><span class="ar" lang="ar">أدلة على بروتوكولات قديمة، إنهاء TLS لدى مورّد</span></td><td><span class="en" lang="en">Vendor roadmap, change windows</span><span class="ar" lang="ar">خارطة طريق المورّد ونوافذ التغيير</span></td><td><span class="en" lang="en">Human columns in the Inventory sheet</span><span class="ar" lang="ar">أعمدة الإدخال البشري في ورقة الجرد</span></td></tr><tr><td><span class="en" lang="en">Dependencies on third parties</span><span class="ar" lang="ar">الاعتماد على أطراف ثالثة</span></td><td><span class="en" lang="en">CDN/WAF, certificate authority, mail provider, SaaS hosts, DNS provider, SPF includes</span><span class="ar" lang="ar">شبكات CDN وجدران الحماية وجهات إصدار الشهادات ومزوّدو البريد والخدمات السحابية ومزوّدو DNS وSPF</span></td><td><span class="en" lang="en">Contract owner, vendor post-quantum roadmap</span><span class="ar" lang="ar">مالك العقد وخارطة طريق المورّد للتشفير الكمي</span></td><td><span class="en" lang="en">Third parties sheet; section 7</span><span class="ar" lang="ar">ورقة الأطراف الثالثة؛ القسم 7</span></td></tr><tr><td><span class="en" lang="en">Standing governance item (Fourth)</span><span class="ar" lang="ar">بند حوكمة دائم (البند الرابع)</span></td><td><span class="en" lang="en">Difference since the previous run (later release)</span><span class="ar" lang="ar">الفروقات منذ الفحص السابق (إصدار لاحق)</span></td><td><span class="en" lang="en">Committee minutes</span><span class="ar" lang="ar">محاضر اللجان</span></td><td><span class="en" lang="en">Not in this release</span><span class="ar" lang="ar">ليس في هذا الإصدار</span></td></tr>
+ </tbody></table>
+</section>
+
+<section id="method">
+ <h2><span class="n">9</span><span class="en" lang="en">Method, sources and rules</span><span class="ar" lang="ar">المنهجية والمصادر والقواعد</span></h2>
+ <ol class="plain">
+  <li><span class="en" lang="en">Start from the seed domains. Collect names from public records and DNS, up to the depth and host limits above.</span><span class="ar" lang="ar">الانطلاق من النطاقات الأولية، وجمع الأسماء من السجلات العامة وDNS ضمن حدّي العمق والمضيفين أعلاه.</span></li>
+  <li><span class="en" lang="en">Decide scope for each name with the stated evidence: in scope (probed), candidate (shown, not probed) or third party (recorded only).</span><span class="ar" lang="ar">تحديد النطاق لكل اسم بالدليل المذكور: ضمن النطاق (يُفحص)، مرشح (يُعرض ولا يُفحص)، أو طرف ثالث (يُسجَّل فقط).</span></li>
+  <li><span class="en" lang="en">Make one TLS handshake per in-scope address, then one more offering only the hybrid group where needed. Nothing is sent beyond the handshake and, where used, one HTTP request.</span><span class="ar" lang="ar">إجراء مصافحة TLS واحدة لكل عنوان ضمن النطاق، ثم أخرى تعرض المجموعة الهجينة فقط عند الحاجة. لا يُرسل شيء غير المصافحة وطلب HTTP واحد عند الاستخدام.</span></li>
+  <li><span class="en" lang="en">Classify with the versioned rule file below; every rule cites a source and a date.</span><span class="ar" lang="ar">التصنيف بملف القواعد المرقّم أدناه؛ وكل قاعدة تذكر مصدراً وتاريخاً.</span></li>
+ </ol>
+ <h3><span class="en" lang="en">Sources queried in this run</span><span class="ar" lang="ar">المصادر المستعلَم عنها في هذا الفحص</span></h3>
+ <table><thead><tr><th><span class="en" lang="en">Source</span><span class="ar" lang="ar">المصدر</span></th><th><span class="en" lang="en">Kind</span><span class="ar" lang="ar">النوع</span></th><th class="num"><span class="en" lang="en">Answered / queries</span><span class="ar" lang="ar">أجاب / استعلامات</span></th><th class="num"><span class="en" lang="en">Results</span><span class="ar" lang="ar">نتائج</span></th><th><span class="en" lang="en">Status</span><span class="ar" lang="ar">الحالة</span></th></tr></thead><tbody>
+ <tr><td><span class="ltr">anubis</span></td><td>passive</td><td class="num"><span class="ltr">1 / 1</span></td><td class="num">0</td><td><span class="en" lang="en">Answered</span><span class="ar" lang="ar">أجاب</span></td></tr><tr><td><span class="ltr">certspotter</span></td><td>ct</td><td class="num"><span class="ltr">1 / 1</span></td><td class="num">38</td><td><span class="en" lang="en">Answered</span><span class="ar" lang="ar">أجاب</span></td></tr><tr><td><span class="ltr">commoncrawl</span></td><td>passive</td><td class="num"><span class="ltr">0 / 1</span></td><td class="num">0</td><td><span class="en" lang="en">Did not answer</span><span class="ar" lang="ar">لم يُجب</span></td></tr><tr><td><span class="ltr">crtsh</span></td><td>ct</td><td class="num"><span class="ltr">1 / 1</span></td><td class="num">11</td><td><span class="en" lang="en">Answered</span><span class="ar" lang="ar">أجاب</span></td></tr><tr><td><span class="ltr">dns</span></td><td>dns</td><td class="num"><span class="ltr">11 / 12</span></td><td class="num">11</td><td><span class="en" lang="en">Partly answered</span><span class="ar" lang="ar">أجاب جزئياً</span></td></tr><tr><td><span class="ltr">hackertarget</span></td><td>passive</td><td class="num"><span class="ltr">1 / 1</span></td><td class="num">5</td><td><span class="en" lang="en">Answered</span><span class="ar" lang="ar">أجاب</span></td></tr><tr><td><span class="ltr">http</span></td><td>http</td><td class="num"><span class="ltr">2 / 2</span></td><td class="num">2</td><td><span class="en" lang="en">Answered</span><span class="ar" lang="ar">أجاب</span></td></tr><tr><td><span class="ltr">hudsonrock</span></td><td>passive</td><td class="num"><span class="ltr">1 / 1</span></td><td class="num">0</td><td><span class="en" lang="en">Answered</span><span class="ar" lang="ar">أجاب</span></td></tr><tr><td><span class="ltr">otx</span></td><td>historical</td><td class="num"><span class="ltr">0 / 0</span></td><td class="num">0</td><td><span class="en" lang="en">Skipped: no key (set HASR_OTX_KEY)</span><span class="ar" lang="ar">تم تخطيه: no key (set HASR_OTX_KEY)</span></td></tr><tr><td><span class="ltr">scanmalware</span></td><td>passive</td><td class="num"><span class="ltr">1 / 1</span></td><td class="num">5</td><td><span class="en" lang="en">Answered</span><span class="ar" lang="ar">أجاب</span></td></tr><tr><td><span class="ltr">thc</span></td><td>passive</td><td class="num"><span class="ltr">1 / 1</span></td><td class="num">15</td><td><span class="en" lang="en">Answered</span><span class="ar" lang="ar">أجاب</span></td></tr><tr><td><span class="ltr">tls</span></td><td>tls</td><td class="num"><span class="ltr">2 / 2</span></td><td class="num">2</td><td><span class="en" lang="en">Answered</span><span class="ar" lang="ar">أجاب</span></td></tr><tr><td><span class="ltr">urlscan</span></td><td>historical</td><td class="num"><span class="ltr">1 / 1</span></td><td class="num">0</td><td><span class="en" lang="en">Answered</span><span class="ar" lang="ar">أجاب</span></td></tr><tr><td><span class="ltr">waybackarchive</span></td><td>passive</td><td class="num"><span class="ltr">0 / 1</span></td><td class="num">0</td><td><span class="en" lang="en">Did not answer</span><span class="ar" lang="ar">لم يُجب</span></td></tr>
+ </tbody></table>
+ <h3><span class="en" lang="en">Rules</span><span class="ar" lang="ar">القواعد</span></h3>
+ <p><span class="en" lang="en">Rules version</span><span class="ar" lang="ar">إصدار القواعد</span> <b class="ltr">2026-12-05</b>. <span class="en" lang="en">Not a regulatory source: thresholds under “hasr-practice” are maintainers&#39; practice.</span><span class="ar" lang="ar">ليست مصدراً تنظيمياً: العتبات المنسوبة إلى «hasr-practice» هي ممارسة المطورين.</span></p>
+ <ul class="plain small">
+ <li>FIPS 203, Module-Lattice-Based Key-Encapsulation Mechanism (ML-KEM) <span class="ltr muted">(2024-08-13) https://csrc.nist.gov/pubs/fips/203/final</span></li><li>FIPS 204 (ML-DSA) and FIPS 205 (SLH-DSA) <span class="ltr muted">(2024-08-13) https://csrc.nist.gov/pubs/fips/204/final</span></li><li>Hasr maintainers: common TLS hygiene thresholds (not a regulatory source) <span class="ltr muted">(2026-12-05) https://github.com/mohaxad/hasr/blob/main/rules/rules.yaml</span></li><li>IANA TLS Supported Groups registry (RFC 10024 hybrids) <span class="ltr muted">(2026-12-05) https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml#tls-parameters-8</span></li><li>NIST IR 8547 (final), Transition to Post-Quantum Cryptography Standards <span class="ltr muted">(2026-10-27) https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf</span></li>
+ </ul>
+ <h3><span class="en" lang="en">Run</span><span class="ar" lang="ar">التشغيل</span></h3>
+ <p class="small"><span class="en" lang="en">Started</span><span class="ar" lang="ar">بدأ</span> <span class="ltr">2026-12-05 20:47 UTC</span> · <span class="en" lang="en">finished</span><span class="ar" lang="ar">انتهى</span> <span class="ltr">2026-12-05 20:47 UTC</span> · hasr <span class="ltr">dev</span></p>
+</section>
+
+<footer>
+ <span class="en" lang="en">Generated by hasr, open source (Apache-2.0). Self-contained file: no external requests. Use the browser&#39;s print function to save as PDF.</span><span class="ar" lang="ar">أُنشئ بواسطة hasr، مفتوح المصدر (Apache-2.0). ملف مستقل: لا طلبات خارجية. استخدموا الطباعة في المتصفح للحفظ بصيغة PDF.</span>
+</footer>
+</main>
+
+<script>
+(function(){
+ var b=document.body,h=document.documentElement,btn=document.getElementById('tog');
+ function set(l){h.lang=l;h.dir=l==='ar'?'rtl':'ltr';b.setAttribute('data-lang',l);btn.textContent=l==='ar'?'English':'العربية';try{localStorage.setItem('hasr-lang',l)}catch(e){}}
+ var l='en';try{l=localStorage.getItem('hasr-lang')||'en'}catch(e){}
+ if(location.hash==='#ar'||location.hash==='#en'){l=location.hash.slice(1)}
+ set(l);
+ btn.addEventListener('click',function(){set(b.getAttribute('data-lang')==='ar'?'en':'ar')});
+ window.addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){d.open=true})});
+})();
+</script>
+</body>
+</html>
+
+
