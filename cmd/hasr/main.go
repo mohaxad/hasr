@@ -68,7 +68,7 @@ func (l *list) Set(v string) error { *l = append(*l, v); return nil }
 
 func scan(args []string) error {
 	fs := flag.NewFlagSet("scan", flag.ExitOnError)
-	targets := fs.String("targets", "", "file of extra targets: host, host:port, ip[:port] or CIDR per line (probed, in scope)")
+	targets := fs.String("targets", "", "file of extra targets: host, host:port, ip[:port] or CIDR per line (probed, in scope; also allows private addresses)")
 	offline := fs.Bool("offline", false, "no third-party lookups (CT, passive, RIPEstat); only DNS and the targets themselves")
 	depth := fs.Int("depth", 3, "crawl depth from the seeds")
 	maxHosts := fs.Int("max-hosts", 5000, "most hosts to probe")
@@ -83,7 +83,7 @@ func scan(args []string) error {
 	ua := fs.String("user-agent", "hasr/"+version+" (+https://github.com/mohaxad/hasr)", "User-Agent sent to targets and sources")
 	var orgs, cidrs list
 	fs.Var(&orgs, "org", "institution's legal name (repeatable): enables organisation matching, crt.sh O= and RIPEstat search")
-	fs.Var(&cidrs, "cidr", "address range the institution owns (repeatable)")
+	fs.Var(&cidrs, "cidr", "address range the institution owns (repeatable; also allows private addresses)")
 	fs.Usage = func() { fmt.Fprint(os.Stderr, usage); fs.PrintDefaults() }
 
 	// Accept flags before or after the domains.
@@ -119,7 +119,10 @@ func scan(args []string) error {
 	}
 
 	cfg := discover.Config{Seeds: seeds, Targets: tgts, Orgs: orgs, CIDRs: cidrs, Depth: *depth, MaxHosts: *maxHosts,
-		MaxApexes: *maxApexes, Ports: portList, Strict: *strict, Sweep: *sweep, Budget: *budget, SourceTimeout: 90 * time.Second}
+		MaxApexes: *maxApexes, Ports: portList, Strict: *strict, Sweep: *sweep, Budget: *budget, SourceTimeout: 90 * time.Second,
+		// Seed-only scans connect to public addresses only; --targets/--cidr
+		// mean the user is inventorying their own internal network.
+		PublicOnly: *targets == "" && len(cidrs) == 0}
 
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
 	defer stop()
@@ -139,12 +142,16 @@ func scan(args []string) error {
 // discover (with probing) → inventory → classify. Writing is left to the caller.
 func runScan(ctx context.Context, cfg discover.Config, offline bool, timeout time.Duration, ua string) (*model.Inventory, error) {
 	gologger.DefaultLogger.SetMaxLevel(levels.LevelSilent) // ProjectDiscovery libraries are chatty
-	prober, err := probe.New(timeout)
+	var dialer *net.Dialer
+	if cfg.PublicOnly {
+		dialer = discover.GuardDialer(timeout)
+	}
+	prober, err := probe.New(timeout, dialer)
 	if err != nil {
 		return nil, err
 	}
 	deps, err := discover.Live(discover.LiveOptions{Prober: prober, Timeout: timeout, UserAgent: ua,
-		Offline: offline, OTXKey: os.Getenv("HASR_OTX_KEY")})
+		Offline: offline, OTXKey: os.Getenv("HASR_OTX_KEY"), Dialer: dialer})
 	if err != nil {
 		return nil, err
 	}

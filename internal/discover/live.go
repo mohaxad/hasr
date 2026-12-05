@@ -2,6 +2,7 @@ package discover
 
 import (
 	"context"
+	"crypto/tls"
 	"encoding/base64"
 	"encoding/json"
 	"fmt"
@@ -9,6 +10,7 @@ import (
 	"net"
 	"net/http"
 	"net/url"
+	"slices"
 	"strings"
 	"sync"
 	"time"
@@ -16,7 +18,6 @@ import (
 	"github.com/miekg/dns"
 	"github.com/projectdiscovery/cdncheck"
 	"github.com/projectdiscovery/dnsx/libs/dnsx"
-	"github.com/projectdiscovery/httpx/common/httpx"
 	"github.com/projectdiscovery/subfinder/v2/pkg/passive"
 	"github.com/projectdiscovery/subfinder/v2/pkg/subscraping"
 	"golang.org/x/time/rate"
@@ -38,6 +39,9 @@ type LiveOptions struct {
 	UserAgent string
 	Offline   bool   // no third-party lookups at all; only the targets are contacted
 	OTXKey    string // optional AlienVault OTX key for historical DNS
+	// Dialer, when set, makes the HTTP GET's connections (GuardDialer in
+	// public-only mode). The prober takes the same dialer separately.
+	Dialer *net.Dialer
 }
 
 // Live wires the ProjectDiscovery libraries and the HTTP sources.
@@ -64,14 +68,17 @@ func Live(o LiveOptions) (Deps, error) {
 	}
 	cdn := cdncheck.New()
 
-	hxOpts := httpx.DefaultOptions
-	hxOpts.FollowRedirects, hxOpts.MaxRedirects, hxOpts.ExtractCSP = true, 5, true
-	hxOpts.Timeout, hxOpts.RetryMax = o.Timeout, 1
-	hxOpts.RandomAgent, hxOpts.DefaultUserAgent, hxOpts.CdnCheck = false, o.UserAgent, "false"
-	hxOpts.MaxResponseBodySizeToRead = 512 << 10
-	hx, err := httpx.New(&hxOpts)
-	if err != nil {
-		return Deps{}, err
+	dialer := o.Dialer
+	if dialer == nil {
+		dialer = &net.Dialer{Timeout: o.Timeout}
+	}
+	// Plain net/http so the guard sees every dial, redirects included. No
+	// proxy from the environment; certificates are not verified (we only
+	// read redirects and CSP, the TLS facts come from the prober).
+	hc := &http.Client{
+		Timeout: 2 * o.Timeout,
+		Transport: &http.Transport{DialContext: dialer.DialContext, TLSClientConfig: &tls.Config{InsecureSkipVerify: true},
+			TLSHandshakeTimeout: o.Timeout, ResponseHeaderTimeout: o.Timeout, DisableKeepAlives: true},
 	}
 
 	d := Deps{
@@ -100,25 +107,28 @@ func Live(o LiveOptions) (Deps, error) {
 			return o.Prober.Probe(host, ip, port)
 		},
 		HTTP: func(ctx context.Context, host string) (HTTPResult, error) {
-			req, err := hx.NewRequestWithContext(ctx, http.MethodGet, "https://"+host+"/")
+			req, err := http.NewRequestWithContext(ctx, http.MethodGet, "https://"+host+"/", nil)
 			if err != nil {
 				return HTTPResult{}, err
 			}
-			resp, err := hx.Do(req, httpx.UnsafeOptions{})
-			if err != nil {
-				return HTTPResult{}, err
-			}
+			req.Header.Set("User-Agent", o.UserAgent)
 			var r HTTPResult
-			for _, it := range resp.Chain {
-				for _, raw := range []string{it.RequestURL, it.Location} {
-					if u, err := url.Parse(raw); err == nil && u.Hostname() != "" && u.Hostname() != host {
-						r.Redirects = append(r.Redirects, u.Hostname())
-					}
+			c := *hc // per call, so the redirect hook can collect this chain
+			c.CheckRedirect = func(next *http.Request, via []*http.Request) error {
+				if h := next.URL.Hostname(); h != host {
+					r.Redirects = append(r.Redirects, h)
 				}
+				if len(via) >= 5 {
+					return http.ErrUseLastResponse
+				}
+				return nil
 			}
-			if resp.CSPData != nil {
-				r.CSP = resp.CSPData.Fqdns
+			resp, err := c.Do(req)
+			if err != nil {
+				return r, err
 			}
+			resp.Body.Close()
+			r.CSP = cspHosts(resp.Header)
 			return r, nil
 		},
 		LabelIP: func(ip string) (string, string) {
@@ -167,6 +177,33 @@ func Live(o LiveOptions) (Deps, error) {
 		d.HTTP = nil // offline still probes TLS on targets; the GET is skipped too (it only feeds expansion)
 	}
 	return d, nil
+}
+
+// cspHosts lists host names in the response's Content-Security-Policy
+// headers (enforced and report-only). Keywords, schemes and paths are dropped;
+// "*.x.com" gives "x.com". <meta http-equiv> policies are not read.
+func cspHosts(h http.Header) []string {
+	var out []string
+	for _, name := range []string{"Content-Security-Policy", "Content-Security-Policy-Report-Only"} {
+		for _, v := range h.Values(name) {
+			for _, t := range strings.FieldsFunc(v, func(r rune) bool { return r == ' ' || r == ';' || r == ',' || r == '\t' }) {
+				if !strings.Contains(t, ".") || strings.HasPrefix(t, "'") {
+					continue
+				}
+				if !strings.Contains(t, "://") {
+					t = "https://" + t
+				}
+				u, err := url.Parse(strings.Replace(t, "*.", "", 1))
+				if err != nil {
+					continue
+				}
+				if hn := normHost(u.Hostname()); hn != "" && !slices.Contains(out, hn) {
+					out = append(out, hn)
+				}
+			}
+		}
+	}
+	return out
 }
 
 func subfinderSource(name string, timeout time.Duration) func(context.Context, string) ([]Lead, []model.Certificate, error) {

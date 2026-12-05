@@ -211,3 +211,5 @@ labels:
   scope-third-cdn: {en: "CDN / WAF / cloud edge", ar: "شبكة توصيل محتوى / جدار حماية / سحابة"}
   scope-third-shared-cert: {en: "Name on a multi-tenant certificate; not expanded", ar: "اسم على شهادة متعددة المستأجرين؛ لم يُتوسَّع فيه"}
   scope-retired: {en: "Does not resolve: retired? please confirm decommissioned", ar: "لا يُحل اسمه: هل أُوقف؟ يرجى تأكيد الإيقاف"}
+  scope-opted-out: {en: "Owner opted out of hosted scans; not probed", ar: "طلب المالك عدم الفحص؛ لم يُفحص"}
+  scope-private-address: {en: "Resolves only to private or reserved addresses; not probed", ar: "يُحل إلى عناوين خاصة أو محجوزة فقط؛ لم يُفحص"}

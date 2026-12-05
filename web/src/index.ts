@@ -1,6 +1,7 @@
 // hasr hosted service (plan §4.2, §8). Thin by design: it never parses TLS
 // or classifies anything; the container runs the engine.
 import { Container, getContainer } from "@cloudflare/containers";
+import { getDomain } from "tldts";
 export { ContainerProxy } from "@cloudflare/containers";
 
 const HOUR = 3600_000;
@@ -10,6 +11,7 @@ const KEEP_MS = 30 * DAY; // reports expire (R2 lifecycle matches)
 const STALE_MS = 12 * 60_000; // a running job with no "done" after this is failed
 const CB_HOST = "hasr.internal"; // container → Worker callbacks, intercepted below
 const MAX_FILE = 25 * 1024 * 1024;
+const DOMAIN_PER_DAY = 3; // fresh scans of one domain per day (failed ones included); cached reuse is free
 
 // One container per scan. Outbound requests to CB_HOST never leave Cloudflare:
 // they are handed to handleCallback with the Worker's env. Everything else
@@ -75,12 +77,25 @@ async function startScan(req: Request, env: Env, ctx: ExecutionContext): Promise
   const ip = req.headers.get("CF-Connecting-IP") ?? "unknown";
   const ipKey = "ip:" + (await sha256(ip + "|hasr"));
   if ((await hit(env, ipKey, HOUR, now)) > Number(env.LIMIT_PER_IP_HOUR)) return json({ error: "rate-ip" }, 429);
+  if ((await hit(env, "domain:" + domain, DAY, now)) > DOMAIN_PER_DAY) return json({ error: "rate-domain" }, 429);
   if ((await hit(env, "global", DAY, now)) > Number(env.LIMIT_GLOBAL_DAY)) return json({ error: "rate-global" }, 429);
 
   const id = randomId(16);
   const token = randomId(32);
-  await env.DB.prepare("INSERT INTO jobs (id, domain, status, token_hash, created, updated) VALUES (?, ?, 'running', ?, ?, ?)")
+  // At most one running job per domain (unique index jobs_one_running): a
+  // concurrent request that lost the race gets the winner's job. Stale
+  // running rows are failed first so a dead container cannot block the domain.
+  await env.DB.prepare("UPDATE jobs SET status = 'failed', error = 'the scanner stopped answering', updated = ? WHERE domain = ? AND status = 'running' AND updated < ?")
+    .bind(now, domain, now - STALE_MS).run();
+  const ins = await env.DB.prepare("INSERT OR IGNORE INTO jobs (id, domain, status, token_hash, created, updated) VALUES (?, ?, 'running', ?, ?, ?)")
     .bind(id, domain, await sha256(token), now, now).run();
+  if (!ins.meta.changes) {
+    const running = await env.DB.prepare("SELECT id FROM jobs WHERE domain = ? AND status = 'running'").bind(domain).first<{ id: string }>();
+    if (running) return json({ id: running.id, cached: true });
+    return json({ error: "internal" }, 500);
+  }
+  // ponytail: whole opt-out list per scan; send only parents/likely matches if it grows past ~10k rows.
+  const optOut = (await env.DB.prepare("SELECT domain FROM optout").all<{ domain: string }>()).results.map((r) => r.domain);
 
   ctx.waitUntil(
     (async () => {
@@ -89,7 +104,7 @@ async function startScan(req: Request, env: Env, ctx: ExecutionContext): Promise
           new Request("http://container/scan", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ job_id: id, seeds: [domain], callback: `http://${CB_HOST}/cb/${id}`, token }),
+            body: JSON.stringify({ job_id: id, seeds: [domain], callback: `http://${CB_HOST}/cb/${id}`, token, opt_out: optOut }),
           }),
         );
         if (res.status !== 202) throw new Error(`container answered ${res.status}: ${await res.text()}`);
@@ -206,7 +221,9 @@ async function optedOut(domain: string, env: Env): Promise<boolean> {
 // ---- helpers ---------------------------------------------------------------
 
 // Accepts "bank.com.sa", "https://www.bank.com.sa/path", IDNs (→ punycode).
-// Rejects IPs, ports, single labels. Mirrors scanRequest.validate in cmd/hasr/serve.go.
+// Rejects IPs, ports, single labels and public suffixes (com.sa, github.io):
+// scanning or opting out one of those would cover everyone under it.
+// Mirrors scanRequest.validate in cmd/hasr/serve.go.
 export function normaliseDomain(input: unknown): string | null {
   if (typeof input !== "string" || input.length > 300) return null;
   let s = input.trim().toLowerCase();
@@ -220,7 +237,8 @@ export function normaliseDomain(input: unknown): string | null {
   }
   if (u.port || u.username || u.password) return null;
   const h = u.hostname.replace(/\.$/, "");
-  if (h.length > 253 || !/^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/.test(h)) return null;
+  if (h.length > 253 || !/^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+([a-z]{2,63}|xn--[a-z0-9-]{1,59})$/.test(h)) return null;
+  if (!getDomain(h, { allowPrivateDomains: true })) return null; // h must be eTLD+1 or below it
   return h;
 }
 

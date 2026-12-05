@@ -11,6 +11,8 @@ CREATE TABLE IF NOT EXISTS jobs (
   error      TEXT
 );
 CREATE INDEX IF NOT EXISTS jobs_domain_created ON jobs (domain, created);
+-- One running job per domain: concurrent identical requests cannot both start a scan.
+CREATE UNIQUE INDEX IF NOT EXISTS jobs_one_running ON jobs (domain) WHERE status = 'running';
 
 -- Domains whose owners asked not to be scanned. Covers subdomains.
 CREATE TABLE IF NOT EXISTS optout (
@@ -18,7 +20,7 @@ CREATE TABLE IF NOT EXISTS optout (
   created INTEGER NOT NULL
 );
 
--- Fixed-window counters. key = "ip:<sha256>" or "global"; no raw IPs stored.
+-- Fixed-window counters. key = "ip:<sha256>", "domain:<name>" or "global"; no raw IPs stored.
 CREATE TABLE IF NOT EXISTS rate (
   key   TEXT PRIMARY KEY,
   count INTEGER NOT NULL,

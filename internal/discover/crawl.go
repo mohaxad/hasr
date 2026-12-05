@@ -99,6 +99,13 @@ type Config struct {
 	SourceTimeout time.Duration
 	Log           func(format string, args ...any)
 	OnEndpoint    func(model.Endpoint) // called after each probe (hasr serve progress); may be nil
+	// PublicOnly: never probe an address Blocked lists (hosted mode and
+	// seed-only CLI scans). The live dialer refuses them too; this keeps them
+	// out of the queue and the report.
+	PublicOnly bool
+	// OptOut: domains whose owners asked not to be scanned; they and their
+	// subdomains are recorded but never queried, probed or expanded.
+	OptOut []string
 }
 
 func (c *Config) defaults() {
@@ -212,7 +219,8 @@ func Run(ctx context.Context, cfg Config, deps Deps) Result {
 func (c *crawler) start(ctx context.Context) {
 	for _, s := range c.cfg.Seeds {
 		s = normHost(s)
-		if s == "" {
+		if s == "" || apexOf(s) == "" || c.optedOut(s) { // a public suffix (com.sa, github.io) is not a seed
+			c.cfg.Log("seed %q skipped: public suffix, invalid or opted out", s)
 			continue
 		}
 		c.addNode(model.NodeApex, s, model.InScope, "scope-seed", 0)
@@ -261,6 +269,9 @@ func (c *crawler) start(ctx context.Context) {
 }
 
 func (c *crawler) enqueue(host, ip string, depth int) {
+	if c.optedOut(host) {
+		return
+	}
 	c.queue = append(c.queue, queued{host, ip, depth})
 }
 
@@ -433,13 +444,22 @@ func (c *crawler) processHost(ctx context.Context, q queued) []Lead {
 				lead(cn, model.ViaCNAME, "dns", "CNAME "+cn, nil)
 			}
 			ips = append(d.A, d.AAAA...)
-			if len(ips) == 0 {
-				return leads
-			}
-			ips = ips[:1] // ponytail: first address only; add --scan-all-ips when load balancers matter
 		}
 	}
-	ip := ips[0]
+	if c.cfg.PublicOnly {
+		ips = slices.DeleteFunc(ips, Blocked)
+		if len(ips) == 0 {
+			c.mu.Lock()
+			if n := c.nodes[hostID]; n != nil && n.Resolves != nil && *n.Resolves {
+				n.State, n.Reason = model.Candidate, "scope-private-address"
+			}
+			c.mu.Unlock()
+		}
+	}
+	if len(ips) == 0 {
+		return leads
+	}
+	ip := ips[0] // ponytail: first address only; add --scan-all-ips when load balancers matter
 	ipID := c.labelIP(ctx, hostID, ip, q.ip != "")
 	terminatedBy := ""
 	c.mu.Lock()
@@ -712,6 +732,11 @@ func (c *crawler) decide(ctx context.Context, l Lead) {
 	}
 	hostID := model.NodeID(model.NodeHost, name)
 
+	if c.optedOut(name) {
+		id := c.addNode(model.NodeHost, name, model.Candidate, "scope-opted-out", d)
+		c.edge(from, id, l.Via, l.Source, l.Evidence)
+		return
+	}
 	if l.IP != "" { // historical address for a name
 		c.decideOldIP(name, l, d)
 		return
@@ -766,6 +791,9 @@ func (c *crawler) decide(ctx context.Context, l Lead) {
 
 	// A new registrable domain.
 	apex := apexOf(name)
+	if apex == "" { // the name is itself a public suffix
+		return
+	}
 	reason := ""
 	if len(l.Org) > 0 && c.orgMatch(l.Org) {
 		reason = "scope-same-org"
@@ -863,6 +891,10 @@ func (c *crawler) decideOldIP(name string, l Lead, d int) {
 	}
 	c.addNode(model.NodeIP, l.IP, model.Candidate, "scope-candidate-old-ip", d)
 	c.edge(hostID, ipID, model.ViaHistoricalDNS, l.Source, l.Evidence)
+}
+
+func (c *crawler) optedOut(name string) bool {
+	return slices.ContainsFunc(c.cfg.OptOut, func(o string) bool { return under(name, normHost(o)) })
 }
 
 func (c *crawler) underConfirmed(name string) bool {

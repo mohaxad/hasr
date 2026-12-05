@@ -18,6 +18,8 @@ import (
 	"sync/atomic"
 	"time"
 
+	"golang.org/x/net/publicsuffix"
+
 	"github.com/mohaxad/hasr/internal/discover"
 	"github.com/mohaxad/hasr/internal/model"
 	"github.com/mohaxad/hasr/internal/output"
@@ -28,6 +30,7 @@ import (
 var hostedConfig = discover.Config{
 	Depth: 2, MaxHosts: 300, MaxApexes: 10, Ports: []int{443}, Budget: 5 * time.Minute,
 	SourceTimeout: 60 * time.Second, // no Targets, Orgs, CIDRs or Sweep
+	PublicOnly:    true,             // always: anyone on the Internet picks the domain
 }
 
 // scanRequest is what the Worker sends to POST /scan.
@@ -36,6 +39,7 @@ type scanRequest struct {
 	Seeds    []string `json:"seeds"`
 	Callback string   `json:"callback"` // base URL; hasr appends /progress, /files/<name>, /done
 	Token    string   `json:"token"`    // per-job bearer token for the callback
+	OptOut   []string `json:"opt_out"`  // opted-out domains; never scanned, even when found mid-crawl
 }
 
 // progressRow is one probed endpoint, before classification.
@@ -49,7 +53,7 @@ type progressRow struct {
 }
 
 var (
-	domainRE = regexp.MustCompile(`^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$`)
+	domainRE = regexp.MustCompile(`^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+([a-z]{2,63}|xn--[a-z0-9-]{1,59})$`)
 	jobRE    = regexp.MustCompile(`^[A-Za-z0-9_-]{8,64}$`)
 )
 
@@ -65,7 +69,7 @@ func serve(args []string) error {
 	mux.HandleFunc("GET /ping", func(w http.ResponseWriter, _ *http.Request) { fmt.Fprintln(w, "ok") })
 	mux.HandleFunc("POST /scan", func(w http.ResponseWriter, r *http.Request) {
 		var req scanRequest
-		if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, 4096)).Decode(&req); err != nil {
+		if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, 4<<20)).Decode(&req); err != nil {
 			http.Error(w, "bad json", http.StatusBadRequest)
 			return
 		}
@@ -102,6 +106,10 @@ func (r *scanRequest) validate() error {
 	if !domainRE.MatchString(d) || len(d) > 253 || net.ParseIP(d) != nil {
 		return fmt.Errorf("bad domain")
 	}
+	// A public suffix (com.sa, github.io) would crawl or opt out everyone under it.
+	if _, err := publicsuffix.EffectiveTLDPlusOne(d); err != nil {
+		return fmt.Errorf("public suffix, not a domain")
+	}
 	r.Seeds[0] = d
 	return nil
 }
@@ -134,6 +142,7 @@ func runHosted(req scanRequest, timeout time.Duration, ua string) {
 	rows := []progressRow{}
 	cfg := hostedConfig
 	cfg.Seeds = req.Seeds
+	cfg.OptOut = req.OptOut
 	cfg.OnEndpoint = func(e model.Endpoint) {
 		row := progressRow{Host: e.Host, Port: e.Port, CDN: e.TerminatedBy, Error: e.Error}
 		if e.TLS != nil {

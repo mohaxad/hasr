@@ -11,10 +11,12 @@ import (
 	"encoding/hex"
 	"encoding/pem"
 	"errors"
+	"net"
 	"strconv"
 	"strings"
 	"time"
 
+	"github.com/projectdiscovery/fastdialer/fastdialer"
 	"github.com/projectdiscovery/tlsx/pkg/tlsx"
 	"github.com/projectdiscovery/tlsx/pkg/tlsx/clients"
 
@@ -31,14 +33,24 @@ type Prober struct {
 	main, hybrid *tlsx.Service
 }
 
-// New builds a Prober. timeout is per handshake.
-func New(timeout time.Duration) (*Prober, error) {
+// New builds a Prober. timeout is per handshake. dialer, when set, makes
+// every TCP connection (discover.GuardDialer refuses non-public addresses).
+func New(timeout time.Duration, dialer *net.Dialer) (*Prober, error) {
 	secs := max(int(timeout.Seconds()), 1)
-	main, err := tlsx.New(&clients.Options{ScanMode: "auto", Timeout: secs, Retries: 1, Cert: true, TLSChain: true})
+	var fd *fastdialer.Dialer // nil: tlsx builds its default
+	if dialer != nil {
+		o := fastdialer.DefaultOptions
+		o.Dialer = dialer
+		var err error
+		if fd, err = fastdialer.NewDialer(o); err != nil {
+			return nil, err
+		}
+	}
+	main, err := tlsx.New(&clients.Options{ScanMode: "auto", Timeout: secs, Retries: 1, Cert: true, TLSChain: true, Fastdialer: fd})
 	if err != nil {
 		return nil, err
 	}
-	hybrid, err := tlsx.New(&clients.Options{ScanMode: "ctls", Timeout: secs, Retries: 1, TLSGroups: []string{HybridGroup}})
+	hybrid, err := tlsx.New(&clients.Options{ScanMode: "ctls", Timeout: secs, Retries: 1, TLSGroups: []string{HybridGroup}, Fastdialer: fd})
 	if err != nil {
 		return nil, err
 	}
