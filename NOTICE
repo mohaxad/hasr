@@ -1,0 +1,18 @@
+Hasr (حصر)
+Copyright 2026 The Hasr authors
+
+This product is licensed under the Apache License, Version 2.0 (LICENSE).
+
+It links the following third-party software, each under its own licence:
+  ProjectDiscovery tlsx, subfinder, dnsx, httpx, cdncheck — MIT
+  Go standard library and golang.org/x modules — BSD-3-Clause
+  gopkg.in/yaml.v3 — MIT and Apache-2.0
+  ProjectDiscovery retryablehttp-go — MPL-2.0 (unmodified; source at
+    https://github.com/projectdiscovery/retryablehttp-go)
+  and their transitive dependencies, listed in go.sum.
+
+It uses data from the Public Suffix List (https://publicsuffix.org/),
+licensed under the Mozilla Public License 2.0, as embedded in
+golang.org/x/net/publicsuffix.
+
+Hasr is not affiliated with or endorsed by the Saudi Central Bank (SAMA).

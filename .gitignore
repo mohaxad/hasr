@@ -1,0 +1,7 @@
+/hasr
+/dist/
+hasr-report/
+*.test
+*.out
+.DS_Store
+.cloudflare/
