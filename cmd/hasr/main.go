@@ -31,6 +31,7 @@ const usage = `hasr — cryptographic inventory (حصر)
 
 usage:
   hasr scan <domain...> [flags]   discover, probe, classify; write JSON into --out
+  hasr serve [-addr :8080]          HTTP server for the hosted container (light external profile only)
   hasr version
 
 scan flags:
@@ -46,6 +47,11 @@ func main() {
 		fmt.Println("hasr", version)
 	case "scan":
 		if err := scan(os.Args[2:]); err != nil {
+			fmt.Fprintln(os.Stderr, "hasr:", err)
+			os.Exit(1)
+		}
+	case "serve":
+		if err := serve(os.Args[2:]); err != nil {
 			fmt.Fprintln(os.Stderr, "hasr:", err)
 			os.Exit(1)
 		}
@@ -111,39 +117,48 @@ func scan(args []string) error {
 		return fmt.Errorf("give at least one domain or --targets")
 	}
 
-	gologger.DefaultLogger.SetMaxLevel(levels.LevelSilent) // ProjectDiscovery libraries are chatty
-	prober, err := probe.New(*timeout)
-	if err != nil {
-		return err
-	}
-	deps, err := discover.Live(discover.LiveOptions{Prober: prober, Timeout: *timeout, UserAgent: *ua,
-		Offline: *offline, OTXKey: os.Getenv("HASR_OTX_KEY")})
-	if err != nil {
-		return err
-	}
 	cfg := discover.Config{Seeds: seeds, Targets: tgts, Orgs: orgs, CIDRs: cidrs, Depth: *depth, MaxHosts: *maxHosts,
 		MaxApexes: *maxApexes, Ports: portList, Strict: *strict, Sweep: *sweep, Budget: *budget, SourceTimeout: 90 * time.Second}
 
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
 	defer stop()
-	started := time.Now().UTC()
 	fmt.Fprintf(os.Stderr, "hasr %s: scanning %s (depth %d, max %d hosts)\n", version, strings.TrimSpace(strings.Join(seeds, " ")+" "+*targets), *depth, *maxHosts)
-	res := discover.Run(ctx, cfg, deps)
-
-	inv := &model.Inventory{
-		Schema: model.SchemaVersion, Tool: "hasr", ToolVersion: version, Started: started, Finished: time.Now().UTC(),
-		Seeds: seeds, Orgs: res.Orgs, Sources: res.Sources, Endpoints: res.Endpoints, Certificates: res.Certificates, Graph: res.Graph,
-		Limits: model.Limits{Depth: *depth, MaxHosts: *maxHosts, MaxApexes: *maxApexes, Ports: portList, Offline: *offline, Sweep: *sweep, CIDRs: cidrs},
+	inv, err := runScan(ctx, cfg, *offline, *timeout, *ua)
+	if err != nil {
+		return err
 	}
-	if *budget > 0 {
-		inv.Limits.Budget = budget.String()
-	}
-	classify.Default().Classify(inv)
 	if err := output.WriteJSON(*out, inv); err != nil {
 		return err
 	}
 	summary(inv, *out)
 	return nil
+}
+
+// runScan is the pipeline shared by `hasr scan` and `hasr serve`:
+// discover (with probing) → inventory → classify. Writing is left to the caller.
+func runScan(ctx context.Context, cfg discover.Config, offline bool, timeout time.Duration, ua string) (*model.Inventory, error) {
+	gologger.DefaultLogger.SetMaxLevel(levels.LevelSilent) // ProjectDiscovery libraries are chatty
+	prober, err := probe.New(timeout)
+	if err != nil {
+		return nil, err
+	}
+	deps, err := discover.Live(discover.LiveOptions{Prober: prober, Timeout: timeout, UserAgent: ua,
+		Offline: offline, OTXKey: os.Getenv("HASR_OTX_KEY")})
+	if err != nil {
+		return nil, err
+	}
+	started := time.Now().UTC()
+	res := discover.Run(ctx, cfg, deps)
+	inv := &model.Inventory{
+		Schema: model.SchemaVersion, Tool: "hasr", ToolVersion: version, Started: started, Finished: time.Now().UTC(),
+		Seeds: cfg.Seeds, Orgs: res.Orgs, Sources: res.Sources, Endpoints: res.Endpoints, Certificates: res.Certificates, Graph: res.Graph,
+		Limits: model.Limits{Depth: cfg.Depth, MaxHosts: cfg.MaxHosts, MaxApexes: cfg.MaxApexes, Ports: cfg.Ports, Offline: offline, Sweep: cfg.Sweep, CIDRs: cfg.CIDRs},
+	}
+	if cfg.Budget > 0 {
+		inv.Limits.Budget = cfg.Budget.String()
+	}
+	classify.Default().Classify(inv)
+	return inv, nil
 }
 
 func readTargets(path string, max int) ([]discover.Target, error) {
