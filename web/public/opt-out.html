@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حصر Hasr: opt out</title>
+<meta name="description" content="Ask hasr.alshehri.dev not to scan your domain.">
+<link rel="preload" href="/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script src="lang.js"></script>
+</head>
+<body>
+<a class="skip" href="#main"><span data-l="ar">تخطَّ إلى المحتوى</span><span data-l="en">Skip to content</span></a>
+<header class="bar">
+  <div class="container">
+    <a class="mark" href="/"><span>حصر</span><span>Hasr</span></a>
+    <ul class="links">
+      <li><a href="/limits"><span data-l="ar">الحدود</span><span data-l="en">Limits</span></a></li>
+      <li class="hide-s"><a href="https://github.com/mohaxad/hasr">GitHub</a></li>
+      <li><button class="lang" type="button" data-lang-toggle><span data-l="ar" lang="en">English</span><span data-l="en" lang="ar">العربية</span></button></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+  <article class="container doc">
+    <h1><span data-l="ar">استثناء نطاق</span><span data-l="en">Opt out</span></h1>
+    <p class="lead"><span data-l="ar">أضف نطاقك، ولن يفحصه هذا الموقع أو أي نطاق فرعي له. يُطبّق قبل أي اتصال بخوادمك.</span><span data-l="en">Add your domain and this site will not scan it or any name under it. It applies before any connection to your servers.</span></p>
+    <form class="block" id="optout" novalidate>
+      <div class="cell">
+        <label for="domain"><span data-l="ar">النطاق</span><span data-l="en">Domain</span></label>
+        <div class="row">
+          <input class="field" id="domain" name="domain" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="bank.com.sa" required aria-describedby="opt-help">
+          <button class="btn" type="submit"><span data-l="ar">استثنِ</span><span data-l="en">Opt out</span></button>
+        </div>
+        <p class="help" id="opt-help" aria-live="polite"><span data-l="ar">لرفع الاستثناء، افتح مسألة على GitHub.</span><span data-l="en">To lift it, open an issue on GitHub.</span></p>
+      </div>
+      <div class="cell ts" data-turnstile></div>
+    </form>
+  </article>
+</main>
+
+<footer class="foot">
+  <div class="container">
+    <div>
+      <a class="mark" href="/"><span>حصر</span><span>Hasr</span></a>
+      <ul>
+        <li><a href="https://github.com/mohaxad/hasr"><span data-l="ar">المصدر على GitHub</span><span data-l="en">Source on GitHub</span></a></li>
+        <li><a href="/limits"><span data-l="ar">الحدود</span><span data-l="en">Limits</span></a></li>
+        <li><a href="/opt-out"><span data-l="ar">استثناء نطاق</span><span data-l="en">Opt out</span></a></li>
+      </ul>
+    </div>
+    <div>
+      <p><span data-l="ar">أداة مفتوحة المصدر برخصة <bdi>Apache-2.0</bdi>، كُتبت لمساعدة الجهات الخاضعة لإشراف البنك المركزي السعودي على بدء حصر التشفير المطلوب في التعميم <bdi>482021280</bdi>.</span><span data-l="en">Open source under Apache-2.0, written to help institutions supervised by SAMA start the cryptographic inventory asked for in circular 482021280.</span></p>
+      <p><span data-l="ar">لا علاقة لها بالبنك المركزي السعودي، ولا تعني أي نتيجة هنا الالتزام بمتطلباته.</span><span data-l="en">Not affiliated with SAMA. No result here is a statement of compliance.</span></p>
+    </div>
+  </div>
+</footer>
+<script src="app.js" defer></script>
+</body>
+</html>

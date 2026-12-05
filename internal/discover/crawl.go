@@ -98,6 +98,7 @@ type Config struct {
 	PerIP         int
 	SourceTimeout time.Duration
 	Log           func(format string, args ...any)
+	OnEndpoint    func(model.Endpoint) // called after each probe (hasr serve progress); may be nil
 }
 
 func (c *Config) defaults() {
@@ -479,6 +480,9 @@ func (c *crawler) processHost(ctx context.Context, q queued) []Lead {
 		}
 		c.endpoints = append(c.endpoints, ep)
 		c.mu.Unlock()
+		if c.cfg.OnEndpoint != nil {
+			c.cfg.OnEndpoint(ep)
+		}
 		if len(certs) == 0 {
 			continue
 		}

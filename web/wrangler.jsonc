@@ -1,0 +1,45 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "hasr",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "routes": [{ "pattern": "hasr.alshehri.dev", "custom_domain": true }],
+  "workers_dev": false,
+  "observability": { "enabled": true },
+
+  // Static pages: landing, limits, opt-out, the report shell. The Worker runs
+  // first only for the API and report routes.
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "html_handling": "drop-trailing-slash",
+    "run_worker_first": ["/api/*", "/r/*"]
+  },
+
+  // One container per scan id (plan §4.2). Same image banks run.
+  "containers": [
+    {
+      "class_name": "Scanner",
+      "image": "../Dockerfile",
+      "image_build_context": "..",
+      "instance_type": "basic",
+      "max_instances": 5
+    }
+  ],
+  "durable_objects": { "bindings": [{ "class_name": "Scanner", "name": "SCANNER" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Scanner"] }],
+
+  // Fill database_id after `wrangler d1 create hasr` (see DEPLOY.md).
+  "d1_databases": [{ "binding": "DB", "database_name": "hasr", "database_id": "REPLACE_WITH_D1_ID" }],
+  "r2_buckets": [{ "binding": "FILES", "bucket_name": "hasr-reports" }],
+
+  "triggers": { "crons": ["17 3 * * *"] },
+
+  "vars": {
+    // Turnstile test key (always passes) for local dev; set the real one before deploy.
+    "TURNSTILE_SITEKEY": "1x00000000000000000000AA",
+    "LIMIT_PER_IP_HOUR": "5",
+    "LIMIT_GLOBAL_DAY": "100"
+  }
+  // Secret (not here): TURNSTILE_SECRET. Locally it comes from .dev.vars.
+}

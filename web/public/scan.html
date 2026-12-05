@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حصر Hasr: report</title>
+<meta name="description" content="Hasr scan report.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+<script src="/lang.js"></script>
+</head>
+<body>
+<a class="skip" href="#main"><span data-l="ar">تخطَّ إلى المحتوى</span><span data-l="en">Skip to content</span></a>
+<header class="bar">
+  <div class="container">
+    <a class="mark" href="/"><span>حصر</span><span>Hasr</span></a>
+    <ul class="links">
+      <li><a href="/limits"><span data-l="ar">الحدود</span><span data-l="en">Limits</span></a></li>
+      <li class="hide-s"><a href="https://github.com/mohaxad/hasr">GitHub</a></li>
+      <li><button class="lang" type="button" data-lang-toggle><span data-l="ar" lang="en">English</span><span data-l="en" lang="ar">العربية</span></button></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+  <article class="container doc" id="report">
+    <div class="status">
+      <div>
+        <h1 data-domain dir="ltr"></h1>
+        <p><span class="state" data-state role="status"></span> <span data-elapsed></span></p>
+      </div>
+    </div>
+    <p class="help" data-error hidden></p>
+    <div class="reg-wrap" tabindex="0" role="region" aria-label="Table">
+      <table class="reg reg--sample">
+        <thead><tr><th scope="col"><span data-l="ar">المضيف</span><span data-l="en">Host</span></th><th scope="col">TLS</th><th scope="col"><span data-l="ar">تبادل المفاتيح</span><span data-l="en">Key exchange</span></th><th scope="col"><span data-l="ar">ينتهي TLS عند</span><span data-l="en">TLS ends at</span></th><th scope="col"><span data-l="ar">الأولوية</span><span data-l="en">Priority</span></th></tr></thead>
+        <tbody>
+          <tr class="skel" data-skel><td>host</td><td>1.3</td><td>X25519MLKEM768</td><td>cdn</td><td>P4</td></tr>
+          <tr class="skel" data-skel><td>host</td><td>1.3</td><td>X25519MLKEM768</td><td>cdn</td><td>P4</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="empty" data-empty hidden></p>
+    <h2 data-files-head hidden><span data-l="ar">الملفات</span><span data-l="en">Files</span></h2>
+    <ul class="files" data-files></ul>
+    <p class="caption"><span data-l="ar">يُحذف هذا التقرير بعد 30 يومًا. احفظ الملفات إن احتجتها. الأولوية من <bdi>P1</bdi> (الأعلى) إلى <bdi>P4</bdi>.</span><span data-l="en">This report is deleted after 30 days; keep the files you need. Priority runs from P1 (highest) to P4.</span></p>
+  </article>
+</main>
+
+<footer class="foot">
+  <div class="container">
+    <div>
+      <a class="mark" href="/"><span>حصر</span><span>Hasr</span></a>
+      <ul>
+        <li><a href="https://github.com/mohaxad/hasr"><span data-l="ar">المصدر على GitHub</span><span data-l="en">Source on GitHub</span></a></li>
+        <li><a href="/limits"><span data-l="ar">الحدود</span><span data-l="en">Limits</span></a></li>
+        <li><a href="/opt-out"><span data-l="ar">استثناء نطاق</span><span data-l="en">Opt out</span></a></li>
+      </ul>
+    </div>
+    <div>
+      <p><span data-l="ar">أداة مفتوحة المصدر برخصة <bdi>Apache-2.0</bdi>، كُتبت لمساعدة الجهات الخاضعة لإشراف البنك المركزي السعودي على بدء حصر التشفير المطلوب في التعميم <bdi>482021280</bdi>.</span><span data-l="en">Open source under Apache-2.0, written to help institutions supervised by SAMA start the cryptographic inventory asked for in circular 482021280.</span></p>
+      <p><span data-l="ar">لا علاقة لها بالبنك المركزي السعودي، ولا تعني أي نتيجة هنا الالتزام بمتطلباته.</span><span data-l="en">Not affiliated with SAMA. No result here is a statement of compliance.</span></p>
+    </div>
+  </div>
+</footer>
+<script src="/app.js" defer></script>
+</body>
+</html>
