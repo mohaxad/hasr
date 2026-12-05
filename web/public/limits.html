@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حصر Hasr: limits</title>
+<meta name="description" content="What the hosted Hasr scan does, does not do and cannot see.">
+<link rel="preload" href="/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script src="lang.js"></script>
+</head>
+<body>
+<a class="skip" href="#main"><span data-l="ar">تخطَّ إلى المحتوى</span><span data-l="en">Skip to content</span></a>
+<header class="bar">
+  <div class="container">
+    <a class="mark" href="/"><span>حصر</span><span>Hasr</span></a>
+    <ul class="links">
+      <li><a href="/limits"><span data-l="ar">الحدود</span><span data-l="en">Limits</span></a></li>
+      <li class="hide-s"><a href="https://github.com/mohaxad/hasr">GitHub</a></li>
+      <li><button class="lang" type="button" data-lang-toggle><span data-l="ar" lang="en">English</span><span data-l="en" lang="ar">العربية</span></button></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+  <article class="container doc">
+    <h1><span data-l="ar">الحدود</span><span data-l="en">Limits</span></h1>
+    <p class="lead"><span data-l="ar">ما يفعله هذا الموقع، وما لا يفعله، وما لا يستطيع رؤيته.</span><span data-l="en">What this site does, what it does not do, and what it cannot see.</span></p>
+
+    <h2><span data-l="ar">سقف كل فحص</span><span data-l="en">Caps on every scan</span></h2>
+    <div class="reg-wrap" tabindex="0" role="region" aria-label="Table">
+      <table class="reg">
+        <thead><tr><th scope="col"><span data-l="ar">البند</span><span data-l="en">Item</span></th><th scope="col"><span data-l="ar">هذا الموقع</span><span data-l="en">This site</span></th><th scope="col"><span data-l="ar">سطر الأوامر</span><span data-l="en">Command line</span></th></tr></thead>
+        <tbody>
+          <tr><td class="t"><span data-l="ar">العمق من النطاق</span><span data-l="en">Depth from the domain</span></td><td class="m">2</td><td class="m">3</td></tr>
+          <tr><td class="t"><span data-l="ar">المضيفات المفحوصة</span><span data-l="en">Hosts probed</span></td><td class="m">300</td><td class="m">5,000</td></tr>
+          <tr><td class="t"><span data-l="ar">النطاقات المسجلة</span><span data-l="en">Registrable domains</span></td><td class="m">10</td><td class="m">50</td></tr>
+          <tr><td class="t"><span data-l="ar">مدة الفحص</span><span data-l="en">Time budget</span></td><td class="m">5 min</td><td><span data-l="ar">بلا حد</span><span data-l="en">none</span></td></tr>
+          <tr><td class="t"><span data-l="ar">المنافذ</span><span data-l="en">Ports</span></td><td class="m">443</td><td><span data-l="ar">443 وما تحدده</span><span data-l="en">443 and your list</span></td></tr>
+          <tr><td class="t"><span data-l="ar">اتصالات متزامنة لكل عنوان</span><span data-l="en">Connections per address</span></td><td class="m">2</td><td class="m">2</td></tr>
+          <tr><td class="t"><span data-l="ar">المضيفات الداخلية ونطاقات العناوين</span><span data-l="en">Internal hosts, address ranges</span></td><td><span data-l="ar">لا</span><span data-l="en">no</span></td><td><span data-l="ar">نعم</span><span data-l="en">yes</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2><span data-l="ar">على هذا الموقع</span><span data-l="en">On this site</span></h2>
+    <ul class="plain">
+      <li><span data-l="ar">نطاق واحد في كل طلب، بعد تحقق Turnstile.</span><span data-l="en">One domain per request, after a Turnstile check.</span></li>
+      <li><span data-l="ar">خمسة فحوص في الساعة لكل عنوان IP، ومئة في اليوم للموقع كله. لا نخزّن عنوانك، بل بصمة منه للعدّ فقط.</span><span data-l="en">Five scans an hour per IP address and one hundred a day for the whole site. Your address is not stored, only a hash of it for counting.</span></li>
+      <li><span data-l="ar">إذا فُحص النطاق خلال آخر 24 ساعة نعرض التقرير نفسه بدل فحص جديد.</span><span data-l="en">A domain scanned in the last 24 hours gets the same report, not a new scan.</span></li>
+      <li><span data-l="ar">رابط التقرير لا يُخمَّن، ولا يُفهرس، ويُحذف بعد 30 يومًا. لا توجد قائمة عامة بالنطاقات المفحوصة.</span><span data-l="en">Report links cannot be guessed, are not indexed and are deleted after 30 days. There is no public list of scanned domains.</span></li>
+      <li><span data-l="ar">لا حسابات ولا رفع ملفات.</span><span data-l="en">No accounts and no uploads.</span></li>
+      <li><span data-l="ar">يعرّف الفحص نفسه في ترويسة <bdi>User-Agent</bdi> برابط صفحة الاستثناء.</span><span data-l="en">The scan names itself in its User-Agent, with a link to the opt-out page.</span></li>
+    </ul>
+
+    <h2><span data-l="ar">ما لا يراه الفحص</span><span data-l="en">What a scan cannot see</span></h2>
+    <ul class="plain">
+      <li><span data-l="ar">الأنظمة الداخلية، والشيفرة، ووحدات HSM، والموردون. التقرير الخارجي النظيف لا يقول شيئًا عنها.</span><span data-l="en">Internal systems, code, HSMs and vendors. A clean external report says nothing about them.</span></li>
+      <li><span data-l="ar">يعمل الفحص من شبكة Cloudflare. الحجب الجغرافي وقواعد WAF قد تخفي مضيفًا، وعدم الإجابة لا يعني الغياب.</span><span data-l="en">The scan runs from Cloudflare’s network. Geo-blocking and WAF rules can hide a host; no answer does not mean absent.</span></li>
+      <li><span data-l="ar">المضيف خلف شبكة توزيع محتوى يُظهر طرفها، لا الخادم الأصلي.</span><span data-l="en">A host behind a CDN shows the CDN’s edge, not the origin behind it.</span></li>
+      <li><span data-l="ar">نتيجة تبادل المفاتيح ملاحظة واحدة، لعنوان واحد، في وقت واحد.</span><span data-l="en">The key exchange result is one observation, of one address, at one time.</span></li>
+      <li><span data-l="ar">المصادر العامة المجانية تتعطل أحيانًا. يذكر كل تقرير أي المصادر أجابت.</span><span data-l="en">Free public sources fail at times. Every report lists which ones answered.</span></li>
+    </ul>
+    <p class="caption"><span data-l="ar">لا علاقة لحصر بالبنك المركزي السعودي، ولا يصدر حكمًا بالالتزام أو عدمه.</span><span data-l="en">Hasr is not affiliated with SAMA and gives no pass or fail verdict.</span></p>
+  </article>
+</main>
+
+<footer class="foot">
+  <div class="container">
+    <div>
+      <a class="mark" href="/"><span>حصر</span><span>Hasr</span></a>
+      <ul>
+        <li><a href="https://github.com/mohaxad/hasr"><span data-l="ar">المصدر على GitHub</span><span data-l="en">Source on GitHub</span></a></li>
+        <li><a href="/limits"><span data-l="ar">الحدود</span><span data-l="en">Limits</span></a></li>
+        <li><a href="/opt-out"><span data-l="ar">استثناء نطاق</span><span data-l="en">Opt out</span></a></li>
+      </ul>
+    </div>
+    <div>
+      <p><span data-l="ar">أداة مفتوحة المصدر برخصة <bdi>Apache-2.0</bdi>، كُتبت لمساعدة الجهات الخاضعة لإشراف البنك المركزي السعودي على بدء حصر التشفير المطلوب في التعميم <bdi>482021280</bdi>.</span><span data-l="en">Open source under Apache-2.0, written to help institutions supervised by SAMA start the cryptographic inventory asked for in circular 482021280.</span></p>
+      <p><span data-l="ar">لا علاقة لها بالبنك المركزي السعودي، ولا تعني أي نتيجة هنا الالتزام بمتطلباته.</span><span data-l="en">Not affiliated with SAMA. No result here is a statement of compliance.</span></p>
+    </div>
+  </div>
+</footer>
+<script src="app.js" defer></script>
+</body>
+</html>
