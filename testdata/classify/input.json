@@ -1,0 +1,25 @@
+{
+  "certificates": [
+    {"id": "cert:le-ecdsa", "public_key_algorithm": "ECDSA", "public_key_bits": 256, "signature_algorithm": "ECDSA-SHA384",
+     "issuer_org": ["Let's Encrypt"], "spki_sha256": "k1", "not_before": "2026-10-01T00:00:00Z", "not_after": "2026-12-30T00:00:00Z"},
+    {"id": "cert:ov-rsa", "public_key_algorithm": "RSA", "public_key_bits": 2048, "signature_algorithm": "SHA256-RSA",
+     "issuer_org": ["DigiCert Inc"], "spki_sha256": "k2", "not_before": "2026-01-01T00:00:00Z", "not_after": "2027-01-01T00:00:00Z"},
+    {"id": "cert:old-rsa", "public_key_algorithm": "RSA", "public_key_bits": 1024, "signature_algorithm": "SHA1-RSA",
+     "spki_sha256": "k3", "self_signed": true, "expired": true, "not_before": "2015-01-01T00:00:00Z", "not_after": "2020-01-01T00:00:00Z"}
+  ],
+  "endpoints": [
+    {"id": "e1-pq", "host": "pq.example", "port": 443, "environment": "external",
+     "tls": {"version": "tls13", "cipher": "TLS_AES_128_GCM_SHA256", "key_exchange": "X25519MLKEM768", "chain": ["cert:le-ecdsa"]}},
+    {"id": "e2-cdn-classical", "host": "www.example", "port": 443, "environment": "external", "terminated_by": "akamai",
+     "tls": {"version": "tls13", "cipher": "TLS_AES_256_GCM_SHA384", "key_exchange": "X25519", "hybrid_supported": false, "chain": ["cert:ov-rsa"]}},
+    {"id": "e3-legacy-internal", "host": "10.0.0.5", "port": 8443, "environment": "internal",
+     "tls": {"version": "tls10", "cipher": "TLS_ECDHE_RSA_WITH_3DES_EDE_CBC_SHA", "chain": ["cert:old-rsa"]}},
+    {"id": "e4-internal-classical", "host": "app.corp", "port": 443, "environment": "internal",
+     "tls": {"version": "tls13", "cipher": "TLS_CHACHA20_POLY1305_SHA256", "key_exchange": "CurveP256", "hybrid_supported": false, "chain": ["cert:ov-rsa"]}},
+    {"id": "e5-codepoint", "host": "new.corp", "port": 443, "environment": "internal",
+     "tls": {"version": "tls13", "cipher": "TLS_AES_128_GCM_SHA256", "key_exchange": "CurveID(4588)"}},
+    {"id": "e6-unreachable", "host": "down.example", "port": 443, "environment": "external", "error": "timeout"},
+    {"id": "e7-prefers-classical", "host": "api.example", "port": 443, "environment": "external",
+     "tls": {"version": "tls13", "cipher": "TLS_AES_128_GCM_SHA256", "key_exchange": "X25519", "hybrid_supported": true, "chain": ["cert:le-ecdsa"]}}
+  ]
+}

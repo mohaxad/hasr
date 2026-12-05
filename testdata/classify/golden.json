@@ -1,0 +1,267 @@
+[
+  {
+    "id": "e1-pq",
+    "assessment": {
+      "findings": [
+        {
+          "function": "key-exchange",
+          "algorithm": "X25519MLKEM768",
+          "quantum_status": "pq-hybrid",
+          "hndl": "protected",
+          "nist_status": "approved",
+          "rule": "kex-pq-hybrid"
+        },
+        {
+          "function": "signature",
+          "algorithm": "ECDSA",
+          "quantum_status": "quantum-vulnerable",
+          "hndl": "not-applicable",
+          "nist_status": "deprecated-2030-disallowed-2035",
+          "replacement": "ML-DSA-65",
+          "rule": "sig-classical"
+        },
+        {
+          "function": "cipher",
+          "algorithm": "TLS_AES_128_GCM_SHA256",
+          "quantum_status": "not-quantum-vulnerable",
+          "hndl": "not-applicable",
+          "nist_status": "approved",
+          "rule": "cipher-symmetric"
+        }
+      ],
+      "agility": {
+        "automated-certificate": true,
+        "hybrid-offered": true,
+        "legacy-protocol-negotiated": false,
+        "shared-key": true,
+        "third-party-terminated": false,
+        "tls13": true
+      },
+      "priority": "P4",
+      "priority_rule": "p4-default",
+      "priority_reason": "reason-p4-no-finding"
+    }
+  },
+  {
+    "id": "e2-cdn-classical",
+    "assessment": {
+      "findings": [
+        {
+          "function": "key-exchange",
+          "algorithm": "X25519",
+          "quantum_status": "quantum-vulnerable",
+          "hndl": "exposed",
+          "nist_status": "deprecated-2030-disallowed-2035",
+          "replacement": "X25519MLKEM768",
+          "rule": "kex-classical"
+        },
+        {
+          "function": "signature",
+          "algorithm": "RSA",
+          "quantum_status": "quantum-vulnerable",
+          "hndl": "not-applicable",
+          "nist_status": "deprecated-2030-disallowed-2035",
+          "replacement": "ML-DSA-65",
+          "rule": "sig-classical"
+        },
+        {
+          "function": "cipher",
+          "algorithm": "TLS_AES_256_GCM_SHA384",
+          "quantum_status": "not-quantum-vulnerable",
+          "hndl": "not-applicable",
+          "nist_status": "approved",
+          "rule": "cipher-symmetric"
+        }
+      ],
+      "agility": {
+        "automated-certificate": false,
+        "hybrid-offered": false,
+        "legacy-protocol-negotiated": false,
+        "shared-key": true,
+        "third-party-terminated": true,
+        "tls13": true
+      },
+      "priority": "P2",
+      "priority_rule": "p2-kex-external",
+      "priority_reason": "reason-p2-needs-sensitivity"
+    }
+  },
+  {
+    "id": "e3-legacy-internal",
+    "assessment": {
+      "findings": [
+        {
+          "function": "key-exchange",
+          "algorithm": "ECDHE",
+          "quantum_status": "quantum-vulnerable",
+          "hndl": "exposed",
+          "nist_status": "deprecated-2030-disallowed-2035",
+          "replacement": "X25519MLKEM768",
+          "rule": "kex-classical"
+        },
+        {
+          "function": "signature",
+          "algorithm": "RSA",
+          "quantum_status": "quantum-vulnerable",
+          "hndl": "not-applicable",
+          "nist_status": "deprecated-2030-disallowed-2035",
+          "replacement": "ML-DSA-65",
+          "rule": "sig-classical"
+        },
+        {
+          "function": "cipher",
+          "algorithm": "TLS_ECDHE_RSA_WITH_3DES_EDE_CBC_SHA",
+          "quantum_status": "quantum-vulnerable",
+          "hndl": "exposed",
+          "nist_status": "disallowed-2030",
+          "replacement": "AES-256-GCM",
+          "rule": "cipher-112bit"
+        }
+      ],
+      "classical_weaknesses": [
+        "legacy-protocol",
+        "weak-cipher",
+        "weak-rsa-key",
+        "weak-signature-hash",
+        "expired-certificate",
+        "self-signed-certificate"
+      ],
+      "agility": {
+        "automated-certificate": false,
+        "hybrid-offered": false,
+        "legacy-protocol-negotiated": true,
+        "shared-key": false,
+        "third-party-terminated": false,
+        "tls13": false
+      },
+      "priority": "P2",
+      "priority_rule": "p2-below-tls13",
+      "priority_reason": "reason-p2-below-tls13"
+    }
+  },
+  {
+    "id": "e4-internal-classical",
+    "assessment": {
+      "findings": [
+        {
+          "function": "key-exchange",
+          "algorithm": "CurveP256",
+          "quantum_status": "quantum-vulnerable",
+          "hndl": "exposed",
+          "nist_status": "deprecated-2030-disallowed-2035",
+          "replacement": "X25519MLKEM768",
+          "rule": "kex-classical"
+        },
+        {
+          "function": "signature",
+          "algorithm": "RSA",
+          "quantum_status": "quantum-vulnerable",
+          "hndl": "not-applicable",
+          "nist_status": "deprecated-2030-disallowed-2035",
+          "replacement": "ML-DSA-65",
+          "rule": "sig-classical"
+        },
+        {
+          "function": "cipher",
+          "algorithm": "TLS_CHACHA20_POLY1305_SHA256",
+          "quantum_status": "not-quantum-vulnerable",
+          "hndl": "not-applicable",
+          "nist_status": "approved",
+          "rule": "cipher-symmetric"
+        }
+      ],
+      "agility": {
+        "automated-certificate": false,
+        "hybrid-offered": false,
+        "legacy-protocol-negotiated": false,
+        "shared-key": true,
+        "third-party-terminated": false,
+        "tls13": true
+      },
+      "priority": "P3",
+      "priority_rule": "p3-kex-internal",
+      "priority_reason": "reason-p3-internal"
+    }
+  },
+  {
+    "id": "e5-codepoint",
+    "assessment": {
+      "findings": [
+        {
+          "function": "key-exchange",
+          "algorithm": "CurveID(4588)",
+          "quantum_status": "pq-hybrid",
+          "hndl": "protected",
+          "nist_status": "approved",
+          "rule": "kex-pq-hybrid"
+        },
+        {
+          "function": "cipher",
+          "algorithm": "TLS_AES_128_GCM_SHA256",
+          "quantum_status": "not-quantum-vulnerable",
+          "hndl": "not-applicable",
+          "nist_status": "approved",
+          "rule": "cipher-symmetric"
+        }
+      ],
+      "agility": {
+        "hybrid-offered": true,
+        "legacy-protocol-negotiated": false,
+        "shared-key": false,
+        "third-party-terminated": false,
+        "tls13": true
+      },
+      "priority": "P4",
+      "priority_rule": "p4-default",
+      "priority_reason": "reason-p4-no-finding"
+    }
+  },
+  {
+    "id": "e6-unreachable",
+    "assessment": null
+  },
+  {
+    "id": "e7-prefers-classical",
+    "assessment": {
+      "findings": [
+        {
+          "function": "key-exchange",
+          "algorithm": "X25519",
+          "quantum_status": "quantum-vulnerable",
+          "hndl": "exposed",
+          "nist_status": "deprecated-2030-disallowed-2035",
+          "replacement": "X25519MLKEM768",
+          "rule": "kex-classical"
+        },
+        {
+          "function": "signature",
+          "algorithm": "ECDSA",
+          "quantum_status": "quantum-vulnerable",
+          "hndl": "not-applicable",
+          "nist_status": "deprecated-2030-disallowed-2035",
+          "replacement": "ML-DSA-65",
+          "rule": "sig-classical"
+        },
+        {
+          "function": "cipher",
+          "algorithm": "TLS_AES_128_GCM_SHA256",
+          "quantum_status": "not-quantum-vulnerable",
+          "hndl": "not-applicable",
+          "nist_status": "approved",
+          "rule": "cipher-symmetric"
+        }
+      ],
+      "agility": {
+        "automated-certificate": true,
+        "hybrid-offered": true,
+        "legacy-protocol-negotiated": false,
+        "shared-key": true,
+        "third-party-terminated": false,
+        "tls13": true
+      },
+      "priority": "P2",
+      "priority_rule": "p2-kex-external",
+      "priority_reason": "reason-p2-needs-sensitivity"
+    }
+  }
+]
