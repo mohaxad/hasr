@@ -172,6 +172,7 @@ async function scanStatus(id: string, env: Env): Promise<Response> {
     domain: job.domain,
     status: job.status,
     created: job.created,
+    updated: job.updated,
     progress: job.progress ? JSON.parse(job.progress) : null,
     files: job.files ? JSON.parse(job.files) : [],
     error: job.error,
