@@ -30,14 +30,14 @@
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Scanner"] }],
 
   // Fill database_id after `wrangler d1 create hasr` (see DEPLOY.md).
-  "d1_databases": [{ "binding": "DB", "database_name": "hasr", "database_id": "REPLACE_WITH_D1_ID" }],
+  "d1_databases": [{ "binding": "DB", "database_name": "hasr", "database_id": "120e08de-e4c9-417e-a61d-b06cf5da9bee" }],
   "r2_buckets": [{ "binding": "FILES", "bucket_name": "hasr-reports" }],
 
   "triggers": { "crons": ["17 3 * * *"] },
 
   "vars": {
     // Turnstile test key (always passes) for local dev; set the real one before deploy.
-    "TURNSTILE_SITEKEY": "1x00000000000000000000AA",
+    "TURNSTILE_SITEKEY": "0x4AAAAAAGiiQzMba5iGTP3c",
     "LIMIT_PER_IP_HOUR": "5",
     "LIMIT_GLOBAL_DAY": "100"
   }
